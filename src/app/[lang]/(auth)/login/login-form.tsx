@@ -1,0 +1,44 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
+import { useI18n } from "@/i18n/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Field, fieldA11y, FormMessage } from "@/components/dashboard/form-parts";
+import { zodResolver } from "@/lib/forms";
+import { useActionSubmit } from "@/lib/use-action-form";
+import { loginSchema, type LoginInput } from "@/lib/validation";
+import { loginAction } from "@/actions/auth";
+
+export function LoginForm() {
+  const { t, locale } = useI18n();
+  const next = useSearchParams().get("next") ?? undefined;
+  const form = useForm<LoginInput, unknown, LoginInput>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  });
+  const { onSubmit, pending, status } = useActionSubmit(form, (data) => loginAction(data, next, locale), "");
+  const e = form.formState.errors;
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+      <Field id="email" label={t.auth.email} error={e.email?.message}>
+        <Input {...fieldA11y("email", e.email?.message)} type="email" autoComplete="email" dir="ltr" {...form.register("email")} />
+      </Field>
+      <Field id="password" label={t.auth.password} hint={t.auth.forgotPassword} error={e.password?.message}>
+        <Input
+          {...fieldA11y("password", e.password?.message, "hint")}
+          type="password"
+          autoComplete="current-password"
+          dir="ltr"
+          {...form.register("password")}
+        />
+      </Field>
+      <FormMessage status={status?.ok ? null : status} />
+      <Button type="submit" size="lg" disabled={pending} className="mt-1">
+        {pending ? t.auth.signingIn : t.auth.signIn}
+      </Button>
+    </form>
+  );
+}
