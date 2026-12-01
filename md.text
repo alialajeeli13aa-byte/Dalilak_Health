@@ -1,0 +1,24 @@
+# انسخ هذا الملف إلى .env.local واملأ القيم. لا تضع أي أسرار في الكود.
+
+# الموقع (للروابط الكاملة في SEO والـ sitemap)
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# Supabase (لاحقاً — البيانات حالياً في .data/store.json)
+NEXT_PUBLIC_SUPABASE_URL=https://wjipueidfawhigbdhauh.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqaXB1ZWlkZmF3aGlnYmRoYXVoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1MzgyMTYsImV4cCI6MjExMTExNDIxNn0.QzZypGX5Eeuhe-3ZP1_W-Fb55u6SyAT52sgljEGIkCo
+# للخادم فقط — لا يُستخدم أبداً في كود المتصفح
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqaXB1ZWlkZmF3aGlnYmRoYXVoIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NTUzODIxNiwiZXhwIjoyMTExMTE0MjE2fQ.G4X5us9B-lK5i41o33q4i8Z40cpAoxVJK6pjLcYZp-k
+
+# بلاطات الخريطة. الافتراضي: Stadia على localhost و OSM في غيره (للتطوير فقط).
+# في الإنتاج استخدم MapTiler أو Stadia بمفتاح، مثال MapTiler:
+# https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=YOUR_KEY
+NEXT_PUBLIC_MAP_TILE_URL=
+# (اختياري) بلاطات المظهر الداكن، مثال: https://api.maptiler.com/maps/streets-v2-dark/{z}/{x}/{y}.png?key=YOUR_KEY
+NEXT_PUBLIC_MAP_TILE_URL_DARK=
+NEXT_PUBLIC_MAP_ATTRIBUTION=
+
+# إصدار كاش صفحة «لا يوجد اتصال» في الـ service worker (غيّره مع كل نشر)
+SW_REVISION=1
+
+# كلمة مرور قاعدة البيانات (لأوامر supabase db push فقط — للخادم والطرفية)
+SUPABASE_DB_PASSWORD=ld5Hj_EclRo1ANP5jRUhZYO_
