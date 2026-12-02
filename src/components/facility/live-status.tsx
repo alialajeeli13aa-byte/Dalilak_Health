@@ -13,12 +13,14 @@ export function LiveStatus({
   is24_7,
   duties = [],
   size = "sm",
+  tone,
   className,
 }: {
   hours: WorkingPeriod[];
   is24_7: boolean;
   duties?: DutyWindow[];
   size?: "sm" | "md";
+  tone?: "default" | "board";
   className?: string;
 }) {
   const { locale } = useI18n();
@@ -27,10 +29,10 @@ export function LiveStatus({
     return (
       <span
         aria-hidden
-        className={cn("inline-block animate-pulse rounded-full bg-muted", size === "sm" ? "h-6 w-28" : "h-9 w-36", className)}
+        className={cn("inline-block animate-pulse rounded bg-muted", size === "sm" ? "h-5 w-28" : "h-6 w-36", tone === "board" && "bg-board-ink/15", className)}
       />
     );
   }
   const state = getOpenState(hours, is24_7, now, duties, locale);
-  return <OpenStatusBadge status={state.status} label={state.label} size={size} className={className} />;
+  return <OpenStatusBadge status={state.status} label={state.label} size={size} tone={tone} className={className} />;
 }

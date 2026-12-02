@@ -15,7 +15,7 @@ export default async function OfflinePage() {
   const { t } = await getI18n();
   return (
     <main id="main" className="mx-auto flex w-full max-w-md flex-1 flex-col items-start justify-center gap-4 px-4 py-10">
-      <span className="grid size-14 place-items-center rounded-full bg-muted text-ink-muted">
+      <span className="grid size-14 place-items-center rounded-lg bg-muted text-ink-muted">
         <WifiOff aria-hidden className="size-7" />
       </span>
       <h1 className="text-2xl font-bold">{t.offline.title}</h1>

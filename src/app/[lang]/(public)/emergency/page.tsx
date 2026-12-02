@@ -44,7 +44,7 @@ export default async function EmergencyPage() {
                 href={`tel:${n.number}`}
                 className="flex min-h-24 items-center gap-4 rounded-card bg-emergency p-5 text-emergency-ink transition-opacity hover:opacity-90"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white/15">
+                <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white/15">
                   <Phone aria-hidden className="size-6" />
                 </span>
                 <span className="flex flex-col">

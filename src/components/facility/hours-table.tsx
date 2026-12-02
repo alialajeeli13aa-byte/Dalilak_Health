@@ -26,10 +26,12 @@ export function HoursTable({ hours, is24_7 }: { hours: WorkingPeriod[]; is24_7: 
           const open = periods.filter((p) => !p.isClosed);
           const isToday = day === today;
           return (
-            <tr key={day} className={cn("border-b border-line last:border-0", isToday && "bg-primary-soft font-semibold")}>
+            <tr key={day} className={cn("border-b border-line last:border-0", isToday && "bg-signal-soft font-bold")}>
               <th scope="row" className="py-2.5 ps-5 text-start font-medium">
                 {t.days[day]}
-                {isToday && <span className="ms-2 text-sm text-primary">({t.facility.today})</span>}
+                {isToday && (
+                  <span className="ms-2 rounded-[4px] bg-board px-1.5 py-px text-xs font-semibold text-signal">{t.facility.today}</span>
+                )}
               </th>
               <td className="py-2.5 pe-5 text-end">
                 {open.length === 0 ? (

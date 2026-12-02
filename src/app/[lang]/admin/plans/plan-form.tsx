@@ -31,7 +31,7 @@ export function PlanForm({ plan }: { plan: Plan }) {
   return (
     <Panel>
       <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-        <p className="w-fit rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold tracking-wide text-ink-muted uppercase" dir="ltr">
+        <p className="w-fit rounded bg-muted px-2.5 py-0.5 text-xs font-semibold tracking-wide text-ink-muted uppercase" dir="ltr">
           {plan.key}
         </p>
         <div className="grid grid-cols-2 gap-3">

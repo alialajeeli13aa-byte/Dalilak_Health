@@ -139,7 +139,7 @@ export default async function SubscriptionPage() {
                   <span className="text-ink-muted">
                     {date(s.startsAt)} – {date(s.endsAt)}
                   </span>
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-sm">{label}</span>
+                  <span className="rounded bg-muted px-2.5 py-0.5 text-sm">{label}</span>
                 </li>
               );
             })}

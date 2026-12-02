@@ -374,9 +374,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
           {/* هوية المنصة وأدواتها (الشاشات الكبيرة): لوح الإرشاد */}
           <div className="hero-surface -mx-4 -mt-4 hidden items-center gap-1 px-4 py-3.5 md:flex">
             <Link href="/" className="me-auto flex min-w-0 items-center gap-2.5 rounded-lg">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white">
-                <Logo className="size-7" />
-              </span>
+              <Logo className="size-10 shrink-0" />
               <span className="flex min-w-0 flex-col leading-tight">
                 <span className="truncate text-lg font-bold">{t.meta.siteName}</span>
                 <span className="truncate text-xs text-white/75">{t.meta.tagline}</span>

@@ -18,17 +18,19 @@ type OpenStatusProps = {
   /** النص المعروض، مثل «يغلق بعد 45 دقيقة» */
   label: string;
   size?: "sm" | "md";
+  /** board: فوق لوح الإرشاد الداكن — النص أبيض والإشارة وحدها ملوّنة */
+  tone?: "default" | "board";
   className?: string;
 };
 
 /** الحالة الحية: إشارة مربعة صغيرة (مثل ضوء اللافتة) بجانب نص عريض — دون خلفية (CLAUDE.md §4) */
-export function OpenStatusBadge({ status, label, size = "sm", className }: OpenStatusProps) {
+export function OpenStatusBadge({ status, label, size = "sm", tone = "default", className }: OpenStatusProps) {
   return (
     <span
       className={cn(
         "inline-flex w-fit items-center gap-2 font-bold",
         size === "sm" ? "text-sm" : "text-base",
-        TEXT_CLASS[status],
+        tone === "board" ? "text-board-ink" : TEXT_CLASS[status],
         className,
       )}
     >

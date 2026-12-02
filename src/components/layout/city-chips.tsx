@@ -18,8 +18,8 @@ export function CityChips({
   const { t } = useI18n();
   const chip = (active: boolean) =>
     cn(
-      "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors",
-      active ? "border-primary bg-primary text-primary-foreground" : "border-line bg-surface hover:bg-muted",
+      "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border px-4 text-sm whitespace-nowrap transition-colors",
+      active ? "border-2 border-ink bg-signal-soft font-bold" : "border-line bg-surface font-medium hover:border-primary",
     );
   return (
     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]" role="group" aria-label={t.map.city}>

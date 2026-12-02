@@ -18,7 +18,7 @@ export function PageIntro({
     <header className="hero-surface relative overflow-hidden rounded-card px-5 py-7 md:px-10 md:py-10">
       <div className="relative flex max-w-2xl flex-col gap-2.5">
         {eyebrow && (
-          <p className="flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-semibold backdrop-blur-sm">
+          <p className="flex w-fit items-center gap-2 rounded-lg bg-white/15 px-3 py-1 text-sm font-semibold">
             {icon}
             {eyebrow}
           </p>

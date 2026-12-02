@@ -73,7 +73,7 @@ export function GalleryManager({ photos, max }: { photos: { id: string; url: str
       <FormMessage status={status} />
       {photos.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-card border border-dashed border-line bg-surface p-8 text-center text-ink-muted">
-          <span className="grid size-12 place-items-center rounded-full bg-primary-soft text-primary">
+          <span className="grid size-12 place-items-center rounded-lg bg-primary-soft text-primary">
             <Images aria-hidden className="size-6" />
           </span>
           {G.empty}

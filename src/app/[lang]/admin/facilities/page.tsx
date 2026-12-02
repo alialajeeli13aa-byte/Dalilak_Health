@@ -71,7 +71,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                 href="/admin/facilities?license=pending"
                 aria-current={licenseFilter ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium",
+                  "inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-medium",
                   licenseFilter ? "border-primary bg-primary text-primary-foreground" : "border-line bg-surface hover:bg-muted",
                 )}
               >
@@ -87,7 +87,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                   href={tab === "all" ? "/admin/facilities" : `/admin/facilities?status=${tab}`}
                   aria-current={status === tab ? "page" : undefined}
                   className={cn(
-                    "inline-flex h-10 items-center rounded-full border px-4 text-sm font-medium",
+                    "inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium",
                     status === tab ? "border-primary bg-primary text-primary-foreground" : "border-line bg-surface hover:bg-muted",
                   )}
                 >
@@ -122,7 +122,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                   <p className="flex flex-wrap gap-2 text-xs font-medium">
                     <span
                       className={cn(
-                        "rounded-full px-2 py-0.5",
+                        "rounded px-2 py-0.5",
                         r.status === "active" && "bg-open/15 text-open-text",
                         r.status === "pending" && "bg-closing/15 text-closing-text",
                         r.status === "suspended" && "bg-destructive/10 text-destructive",
@@ -135,7 +135,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                     </StatusPill>
                     {r.license.valid && <StatusPill tone="info">{t.common.verified}</StatusPill>}
                     {r.isFeatured && (
-                      <span className="rounded-full bg-primary-soft px-2 py-0.5 text-primary">
+                      <span className="rounded bg-primary-soft px-2 py-0.5 text-primary">
                         {F.featured}
                         {!r.plan.features.featured && F.featuredInactive}
                       </span>

@@ -45,7 +45,10 @@ export function DoctorToday({ places }: { places: DoctorDetails["places"] }) {
               <span className="flex items-center gap-2 text-sm">
                 <span className="tabular-nums">{formatTimeRange(s.startsAt, s.endsAt, locale)}</span>
                 {state === "now" && (
-                  <span className="rounded-full bg-open/12 px-2 py-0.5 font-semibold text-open-text">{t.doctorPage.presentNow}</span>
+                  <span className="inline-flex items-center gap-1.5 font-bold text-open-text">
+                    <span aria-hidden className="size-2.5 rounded-[2px] bg-open" />
+                    {t.doctorPage.presentNow}
+                  </span>
                 )}
                 {state === "done" && <span className="text-ink-muted">({t.doctorPage.shiftEnded})</span>}
               </span>

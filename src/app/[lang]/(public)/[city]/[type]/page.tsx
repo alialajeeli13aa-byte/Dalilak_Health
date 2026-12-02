@@ -107,7 +107,7 @@ async function Content({ params }: Pick<PageProps<"/[lang]/[city]/[type]">, "par
               <li key={c.id}>
                 <Link
                   href={`/${c.slug}/${FACILITY_TYPE_URL[type]}`}
-                  className="inline-flex h-10 items-center rounded-full border border-line bg-surface px-4 text-sm hover:bg-muted"
+                  className="inline-flex h-10 items-center rounded-lg border border-line bg-surface px-4 text-sm hover:bg-muted"
                 >
                   {pickName(locale, c.name, c.nameEn)}
                 </Link>

@@ -1,18 +1,13 @@
-/** شعار: دبوس خريطة بعلامة زائد — بتدرج من --primary إلى --accent-2 */
+/**
+ * الشعار: لوح إرشاد داكن عليه دبوس أصفر بعلامة زائد — «أنت هنا» (CLAUDE.md §4).
+ * فوق خلفية بلون اللوح يذوب المربع ويبقى الدبوس وحده.
+ */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden className={className}>
-      <defs>
-        <linearGradient id="dalilak-logo" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--primary)" />
-          <stop offset="1" stopColor="var(--accent-2)" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M16 2C10 2 5.5 6.6 5.5 12.4 5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2Z"
-        fill="url(#dalilak-logo)"
-      />
-      <path d="M14.4 7.5h3.2v3.3h3.3v3.2h-3.3v3.3h-3.2V14h-3.3v-3.2h3.3Z" fill="#ffffff" />
+      <rect width="32" height="32" rx="7" fill="var(--board)" />
+      <path d="M16 4.5c-4.4 0-7.7 3.4-7.7 7.7 0 5.6 7.7 13.3 7.7 13.3s7.7-7.7 7.7-13.3c0-4.3-3.3-7.7-7.7-7.7Z" fill="var(--signal)" />
+      <path d="M14.8 8.6h2.4v2.5h2.5v2.4h-2.5V16h-2.4v-2.5h-2.5v-2.4h2.5Z" fill="var(--board)" />
     </svg>
   );
 }

@@ -188,7 +188,7 @@ export function ProfileForm({
           </div>
         </Panel>
 
-        <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-3 border-t border-line bg-background/95 px-4 py-3 backdrop-blur md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
+        <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-3 border-t border-line bg-background px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0">
           <FormMessage status={status} />
           <Button type="submit" size="lg" disabled={pending} className="md:self-start">
             {pending ? t.common.saving : t.common.save}

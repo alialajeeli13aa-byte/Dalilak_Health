@@ -32,8 +32,7 @@ import { LiveStatus } from "@/components/facility/live-status";
 import { MiniMapLoader } from "@/components/facility/mini-map-loader";
 import { PhoneNumber } from "@/components/facility/phone-number";
 import { ReportDialog } from "@/components/facility/report-dialog";
-import { TypeBadgeIcon, TypeIcon } from "@/components/facility/type-icon";
-import { TYPE_COLORS } from "@/components/facility/type-shapes";
+import { TypeBadgeIcon } from "@/components/facility/type-icon";
 import { ViewTracker } from "@/components/facility/view-tracker";
 import { VisitsList } from "@/components/facility/visits-list";
 import { PublicShell } from "@/components/layout/public-shell";
@@ -119,9 +118,9 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
         </ol>
       </nav>
 
-      {/* الرأس */}
-      <header className="overflow-hidden rounded-card border border-line bg-surface shadow-card">
-        {f.coverImage ? (
+      {/* الرأس: لوح الإرشاد — رمز القسم والاسم والحالة الحية بنظرة واحدة (CLAUDE.md §4) */}
+      <header className="overflow-hidden rounded-card">
+        {f.coverImage && (
           <div className="relative aspect-[16/5] bg-muted">
             <Image
               src={f.coverImage}
@@ -133,55 +132,37 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
               className="object-cover"
             />
           </div>
-        ) : (
-          // دون صورة غلاف: شريط مسطّح بلون القسم الخفيف مع شكله مكبّراً (التدرّج محصور في .hero-surface — §4)
-          <div
-            aria-hidden
-            className="relative h-28 overflow-hidden md:h-36"
-            style={{ backgroundColor: `color-mix(in srgb, ${TYPE_COLORS[f.type]} 14%, var(--surface))` }}
-          >
-            <TypeIcon type={f.type} className="absolute end-8 -bottom-14 size-48 -rotate-12 opacity-20" />
-          </div>
         )}
-        <div className="flex flex-col gap-5 p-5 pt-0 md:flex-row md:items-end md:justify-between md:p-7 md:pt-0">
-          <div className="flex flex-col gap-4">
-            {f.logo ? (
-              <Image
-                src={f.logo}
-                alt=""
-                width={80}
-                height={80}
-                unoptimized={f.logo.startsWith("data:")}
-                className="relative -mt-10 size-20 shrink-0 rounded-2xl border-4 border-surface object-cover"
-              />
-            ) : (
-              <span className="relative -mt-10 w-fit rounded-[1.25rem] border-4 border-surface bg-surface shadow-card">
+        <div className="hero-surface flex flex-col gap-5 p-5 md:flex-row md:items-end md:justify-between md:p-7">
+          <div className="flex min-w-0 flex-col gap-4">
+            <div className="flex items-start gap-4">
+              {f.logo ? (
+                <Image
+                  src={f.logo}
+                  alt=""
+                  width={64}
+                  height={64}
+                  unoptimized={f.logo.startsWith("data:")}
+                  className="size-16 shrink-0 rounded-lg bg-white object-cover"
+                />
+              ) : (
                 <TypeBadgeIcon type={f.type} size="lg" />
+              )}
+              <div className="flex min-w-0 flex-col gap-1">
+                <h1 className="text-[1.625rem] leading-tight font-bold md:text-[2.25rem]">{name}</h1>
+                <p className="text-board-ink/80">{fmt(t.facility.inCity, { type: t.types[f.type], city })}</p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex h-9 items-center rounded-lg bg-board-ink/10 px-3">
+                <LiveStatus hours={f.hours} is24_7={f.is24_7} duties={f.duties} size="md" tone="board" />
               </span>
-            )}
-            <div className="flex min-w-0 flex-col gap-2">
-              <h1 className="text-2xl leading-tight font-bold md:text-[2.25rem]">
-                {name}
-              </h1>
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-muted">
-                <span
-                  className="rounded-md px-2 py-0.5 text-sm font-semibold text-ink"
-                  style={{ backgroundColor: `color-mix(in srgb, ${TYPE_COLORS[f.type]} 14%, transparent)` }}
-                >
-                  {t.types[f.type]}
+              {f.showVerified && (
+                <span className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-board-ink/35 px-3 text-sm font-semibold">
+                  <BadgeCheck aria-hidden className="size-4" />
+                  {t.common.verified}
                 </span>
-                <span>{city}</span>
-                {f.showVerified && (
-                  <>
-                    <span aria-hidden>·</span>
-                    <span className="inline-flex items-center gap-1 font-medium text-primary">
-                      <BadgeCheck aria-hidden className="size-4" />
-                      {t.common.verified}
-                    </span>
-                  </>
-                )}
-              </p>
-              <LiveStatus hours={f.hours} is24_7={f.is24_7} duties={f.duties} size="md" />
+              )}
             </div>
           </div>
           <div className="hidden shrink-0 gap-2 md:flex">
@@ -229,7 +210,7 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
             <Section title={t.facility.services} icon={<ListChecks aria-hidden />}>
               <ul className="flex flex-wrap gap-2">
                 {f.services.map((s) => (
-                  <li key={s.id} className="rounded-full bg-primary-soft px-3 py-1.5 text-sm font-medium text-primary">
+                  <li key={s.id} className="rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-sm font-medium text-ink">
                     {pickName(locale, s.name, s.nameEn)}
                   </li>
                 ))}
@@ -264,7 +245,7 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
                 <li key={p}>
                   <a href={telHref(p)} className="flex min-h-13 items-center gap-3 px-5 hover:bg-muted">
                     <Phone aria-hidden className="size-5 text-primary" />
-                    <PhoneNumber phone={p} className="font-semibold tracking-wide" />
+                    <PhoneNumber phone={p} className="text-lg font-bold tracking-wide" />
                   </a>
                 </li>
               ))}
@@ -318,7 +299,7 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-line bg-surface/95 p-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-line bg-surface p-3 md:hidden">
         <CallButton facility={target} />
         <DirectionsButton facility={target} />
         <ShareButton title={name} />
@@ -342,8 +323,8 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-24 overflow-hidden rounded-card border border-line bg-surface shadow-card">
-      <h2 className="flex items-center gap-2.5 border-b border-line px-5 py-3.5 text-lg font-semibold [&_svg]:size-5 [&_svg]:text-primary">
+    <section id={id} className="scroll-mt-24 overflow-hidden rounded-card border border-line bg-surface">
+      <h2 className="flex items-center gap-2.5 border-b border-line px-5 py-3.5 text-lg font-bold [&_svg]:size-5 [&_svg]:text-primary">
         {icon}
         {title}
       </h2>

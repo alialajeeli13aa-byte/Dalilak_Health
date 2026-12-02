@@ -50,7 +50,7 @@ export function ServicesForm({ services, initial }: { services: Service[]; initi
     <div className="flex flex-col gap-6">
       <Panel>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="rounded-full bg-primary-soft px-3 py-1 text-sm font-semibold text-primary">
+          <p className="rounded-lg bg-primary-soft px-3 py-1 text-sm font-semibold text-primary">
             {fmt(S.selected, { n: selected.size })}
           </p>
           <div className="w-full sm:w-64">

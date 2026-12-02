@@ -76,7 +76,7 @@ export function VisitsManager({
 
       {visits.length === 0 ? (
         <div className="flex flex-col items-start gap-2 rounded-card border border-dashed border-line bg-surface p-6">
-          <span className="grid size-11 place-items-center rounded-full bg-primary-soft text-primary">
+          <span className="grid size-11 place-items-center rounded-lg bg-primary-soft text-primary">
             <Plane aria-hidden className="size-5 rtl:-scale-x-100" />
           </span>
           <p className="text-ink-muted">{V.empty}</p>
@@ -88,7 +88,7 @@ export function VisitsManager({
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <p className="font-semibold">
                   {t.common.doctorPrefix} {v.doctorName}
-                  {v.past && <span className="ms-2 rounded-full bg-muted px-2 text-xs text-ink-muted">{V.ended}</span>}
+                  {v.past && <span className="ms-2 rounded bg-muted px-2 text-xs text-ink-muted">{V.ended}</span>}
                 </p>
                 <p className="text-sm text-ink-muted">
                   {v.specialty}

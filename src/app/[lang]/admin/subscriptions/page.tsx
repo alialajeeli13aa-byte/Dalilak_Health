@@ -87,7 +87,7 @@ export default async function AdminSubscriptions(props: PageProps<"/[lang]/admin
                 </div>
                 <span
                   className={cn(
-                    "self-start rounded-full px-2 py-0.5 text-xs sm:self-center",
+                    "self-start rounded px-2 py-0.5 text-xs sm:self-center",
                     r.tone === "open" && "bg-open/15 text-open-text",
                     r.tone === "closing" && "bg-closing/15 text-closing-text",
                     r.tone === "closed" && "bg-muted text-closed-text",

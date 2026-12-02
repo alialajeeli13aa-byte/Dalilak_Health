@@ -9,7 +9,7 @@ export default async function NotFound() {
   return (
     <PublicShell>
       <div className="flex flex-col items-start gap-4 py-10">
-        <span className="grid size-12 place-items-center rounded-full bg-primary-soft text-primary">
+        <span className="grid size-12 place-items-center rounded-lg bg-primary-soft text-primary">
           <Compass aria-hidden className="size-6" />
         </span>
         <h1 className="text-[1.75rem] font-bold">{t.notFound.title}</h1>

@@ -22,8 +22,11 @@ export function NavLinks({ className }: { className?: string }) {
                 href={l.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-10 items-center rounded-lg px-3 text-sm font-medium transition-colors",
-                  active ? "bg-primary-soft text-primary" : "text-ink-muted hover:bg-muted hover:text-ink",
+                  "inline-flex h-10 items-center rounded-lg px-3 text-sm transition-colors",
+                  // الصفحة الحالية = «أنت هنا»: أصفر مع خط تحته (لا يعتمد على اللون وحده)
+                  active
+                    ? "font-bold text-signal underline decoration-2 underline-offset-8"
+                    : "font-medium text-board-ink/80 hover:bg-board-ink/10 hover:text-board-ink",
                 )}
               >
                 {t.nav[l.key]}

@@ -41,9 +41,7 @@ export async function AppShell({
       <aside className="sticky top-0 hidden h-dvh flex-col border-e border-line bg-surface md:flex print:hidden!">
         <div className="hero-surface flex items-center gap-2.5 px-5 py-5">
           <Link href="/" className="flex min-w-0 items-center gap-2.5 rounded-lg" aria-label={`${t.meta.siteName} — ${t.nav.map}`}>
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
-              <Logo className="size-7" />
-            </span>
+            <Logo className="size-10 shrink-0" />
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="truncate font-bold">{t.meta.siteName}</span>
               <span className="truncate text-xs text-white/75">{title}</span>
@@ -72,7 +70,7 @@ export async function AppShell({
 
       <div className="flex min-w-0 flex-col">
         {/* رأس الهاتف */}
-        <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur-md md:hidden print:hidden!">
+        <header className="sticky top-0 z-40 border-b border-line bg-surface md:hidden print:hidden!">
           <div className="flex h-14 items-center gap-2 px-4">
             <Link href="/" className="shrink-0 rounded-lg" aria-label={`${t.meta.siteName} — ${t.nav.map}`}>
               <Logo className="size-8" />

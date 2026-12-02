@@ -67,8 +67,8 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
         <TypeIcon type={facility.type} className="pointer-events-none absolute -end-6 -bottom-10 size-44 -rotate-12 opacity-20 brightness-0 invert" />
         <div className="relative flex flex-col gap-2">
           <p className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="rounded-full bg-white/20 px-2.5 py-0.5 font-semibold">{t.types[facility.type]}</span>
-            <span className="rounded-full bg-white/20 px-2.5 py-0.5 font-semibold">{fmt(H.plan, { plan: planName })}</span>
+            <span className="rounded-md bg-white/20 px-2.5 py-0.5 font-semibold">{t.types[facility.type]}</span>
+            <span className="rounded-md bg-white/20 px-2.5 py-0.5 font-semibold">{fmt(H.plan, { plan: planName })}</span>
           </p>
           <h1 className="text-[1.75rem] leading-tight font-bold md:text-[2.25rem]">{pickName(locale, facility.name, facility.nameEn)}</h1>
         </div>
@@ -76,7 +76,7 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
           <Link
             href={facilityPath(facility.slug)}
             target="_blank"
-            className="relative inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 font-bold text-board shadow-sm transition-colors hover:bg-white/90"
+            className="relative inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 font-bold text-board transition-colors hover:bg-white/90"
           >
             <ExternalLink aria-hidden className="size-5" />
             {H.viewPublic}

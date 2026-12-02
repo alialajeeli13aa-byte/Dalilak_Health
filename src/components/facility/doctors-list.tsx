@@ -91,8 +91,9 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors",
-        active ? "border-primary bg-primary text-primary-foreground" : "border-line bg-surface hover:bg-muted",
+        "inline-flex h-11 shrink-0 items-center rounded-lg border px-4 text-sm whitespace-nowrap transition-colors md:h-10",
+        // المختار بمعنى «هنا»: خلفية صفراء خفيفة وحد بلون اللوح (CLAUDE.md §4)
+        active ? "border-2 border-ink bg-signal-soft font-bold" : "border-line bg-surface font-medium hover:border-primary",
       )}
     >
       {children}

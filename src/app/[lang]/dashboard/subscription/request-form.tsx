@@ -60,7 +60,7 @@ export function SubscriptionRequestForm({ plans, payment }: { plans: PlanOption[
                     aria-checked={active}
                     onClick={() => field.onChange(p.id)}
                     className={cn(
-                      "card-lift relative flex flex-col items-start gap-1 rounded-2xl border bg-surface p-4 text-start shadow-card",
+                      "card-lift relative flex flex-col items-start gap-1 rounded-2xl border bg-surface p-4 text-start",
                       active ? "border-2 border-primary" : "border-line",
                     )}
                   >

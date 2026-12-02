@@ -19,9 +19,7 @@ export async function PublicShell({ children, wide = false }: { children: ReactN
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-3">
             <Link href="/" className="flex items-center gap-2.5 self-start rounded-lg text-lg font-bold">
-              <span className="grid size-10 place-items-center rounded-xl bg-white">
-                <Logo className="size-7" />
-              </span>
+              <Logo className="size-10" />
               {t.meta.siteName}
             </Link>
             <p className="max-w-sm text-sm text-white/65">{t.meta.description}</p>

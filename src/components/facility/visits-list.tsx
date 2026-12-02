@@ -20,12 +20,14 @@ function daysBetween(from: string, to: string): number {
 function VisitTiming({ visit }: { visit: PublicVisit }) {
   const { t, locale } = useI18n();
   const now = useNow();
-  if (!now) return <span className="inline-block h-6 w-24 animate-pulse rounded-full bg-muted" aria-hidden />;
+  if (!now) return <span className="inline-block h-5 w-24 animate-pulse rounded bg-muted" aria-hidden />;
   const today = tripoliDate(now);
   if (visit.startsOn <= today && today <= visit.endsOn) {
     const left = daysBetween(today, visit.endsOn);
     return (
-      <span className="w-fit rounded-full bg-open/12 px-2.5 py-0.5 text-sm font-semibold text-open-text">
+      // حالة حية: إشارة مربعة بجانب نص عريض، مثل «مفتوح الآن»
+      <span className="inline-flex w-fit items-center gap-2 text-sm font-bold text-open-text">
+        <span aria-hidden className="size-2.5 shrink-0 rounded-[2px] bg-open" />
         {t.visits.presentNow}
         {left === 0 ? t.visits.lastDay : ""}
       </span>
@@ -35,7 +37,7 @@ function VisitTiming({ visit }: { visit: PublicVisit }) {
     visit.startsOn === addDays(today, 1)
       ? t.visits.startsTomorrow
       : plural(locale, daysBetween(today, visit.startsOn), t.visits.startsIn);
-  return <span className="w-fit rounded-full bg-primary-soft px-2.5 py-0.5 text-sm font-semibold text-primary">{label}</span>;
+  return <span className="w-fit text-sm font-bold text-primary">{label}</span>;
 }
 
 export function VisitsList({ visits, showFacility = true }: { visits: PublicVisit[]; showFacility?: boolean }) {
