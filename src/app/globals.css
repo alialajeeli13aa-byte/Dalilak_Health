@@ -293,9 +293,31 @@
 }
 
 /* ===== Leaflet ===== */
+/* مكونات عادية فوق لوح الإرشاد (صفحة الدخول): تُقلب الرموز داخل الحاوية فقط.
+   أسماء shadcn تُعاد هنا لأنها محسوبة في :root ولا تتبع تغيّر الرموز الأصلية تلقائياً */
+.on-board {
+  --ink: #ffffff;
+  --ink-muted: rgb(230 238 236 / 0.8);
+  --board-raised: color-mix(in srgb, var(--board) 86%, #ffffff); /* بطاقات ودوائر مصمتة فوق اللوح */
+  --line-strong: rgb(255 255 255 / 0.45);
+  --primary: #ffffff;
+  --primary-strong: #dfe8e6;
+  --primary-ink: #0e2a30;
+  --danger: #fca5a5;
+  --foreground: var(--ink);
+  --muted-foreground: var(--ink-muted);
+  --primary-foreground: var(--primary-ink);
+  --destructive: var(--danger);
+  --ring: #ffffff;
+  --input: rgb(255 255 255 / 0.45);
+  color-scheme: dark;
+}
+
 /* الشعار فوق اللوح الداكن: لوح أبيض وحرف داكن (components/layout/logo.tsx) */
+/* .on-board: صفحة الدخول */
 .bg-board,
-.hero-surface {
+.hero-surface,
+.on-board {
   --logo-plate: #ffffff;
   --logo-ink: var(--board);
 }

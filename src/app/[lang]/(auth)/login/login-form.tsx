@@ -11,6 +11,9 @@ import { useActionSubmit } from "@/lib/use-action-form";
 import { loginSchema, type LoginInput } from "@/lib/validation";
 import { loginAction } from "@/actions/auth";
 
+// حقول بيضاوية بيضاء مصمتة فوق لوح الإرشاد
+const pill = "h-12 rounded-full border-transparent bg-white px-5 text-board placeholder:text-board/50 dark:bg-white";
+
 export function LoginForm() {
   const { t, locale } = useI18n();
   const next = useSearchParams().get("next") ?? undefined;
@@ -24,11 +27,12 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <Field id="email" label={t.auth.email} error={e.email?.message}>
-        <Input {...fieldA11y("email", e.email?.message)} type="email" autoComplete="email" dir="ltr" {...form.register("email")} />
+        <Input {...fieldA11y("email", e.email?.message)} className={pill} type="email" autoComplete="email" dir="ltr" {...form.register("email")} />
       </Field>
       <Field id="password" label={t.auth.password} hint={t.auth.forgotPassword} error={e.password?.message}>
         <Input
           {...fieldA11y("password", e.password?.message, "hint")}
+          className={pill}
           type="password"
           autoComplete="current-password"
           dir="ltr"
@@ -36,7 +40,7 @@ export function LoginForm() {
         />
       </Field>
       <FormMessage status={status?.ok ? null : status} />
-      <Button type="submit" size="lg" disabled={pending} className="mt-1">
+      <Button type="submit" size="lg" disabled={pending} className="mt-2 w-full">
         {pending ? t.auth.signingIn : t.auth.signIn}
       </Button>
     </form>
