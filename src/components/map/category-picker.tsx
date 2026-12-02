@@ -52,7 +52,7 @@ export function CategoryGrid({ value, onToggle }: Props) {
               >
                 <TypeIcon type={type} inverse className="size-8" />
                 {active && (
-                  <span aria-hidden className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-ink text-signal">
+                  <span aria-hidden className="absolute -inset-e-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-ink text-signal">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                 )}
@@ -92,13 +92,13 @@ export function CategoryChips({
   return (
     // تلاشٍ عند حافة النهاية يوحي بوجود أقسام أخرى، ومسافة في آخر الشريط حتى لا يبقى آخر قسم باهتاً
     <div
-      className="-mx-3 flex gap-1.5 overflow-x-auto ps-3 pe-12 pt-1 pb-1 [scrollbar-width:none] ltr:[mask-image:linear-gradient(to_right,#000_82%,transparent)] rtl:[mask-image:linear-gradient(to_left,#000_82%,transparent)]"
+      className="-mx-3 flex gap-1.5 overflow-x-auto ps-3 pe-12 pt-1 pb-1 scrollbar-none ltr:mask-[linear-gradient(to_right,#000_82%,transparent)] rtl:mask-[linear-gradient(to_left,#000_82%,transparent)]"
       role="group"
       aria-label={t.map.filters}
     >
       <button type="button" aria-pressed={openNow} onClick={onOpenNow} className={plate}>
         <span className={cn(tile(openNow), "border-2", openNow ? "border-signal" : "border-board-ink/35")}>
-          <span aria-hidden className="size-3 rounded-[2px] bg-open" />
+          <span aria-hidden className="size-3 rounded-xs bg-open" />
         </span>
         <span className={label(openNow)}>{t.common.openNow}</span>
       </button>

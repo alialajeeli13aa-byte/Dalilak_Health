@@ -14,7 +14,7 @@ import "../globals.css";
 const readex = Readex_Pro({
   variable: "--font-readex",
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
+  // دون weight: النسخة متغيّرة الوزن، حتى تعمل الأوزان الوسطى (480 / 560 / 640) في globals.css
   display: "swap",
 });
 

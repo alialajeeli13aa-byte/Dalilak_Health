@@ -121,7 +121,7 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
       {/* الرأس: لوح الإرشاد — رمز القسم والاسم والحالة الحية بنظرة واحدة (CLAUDE.md §4) */}
       <header className="overflow-hidden rounded-card">
         {f.coverImage && (
-          <div className="relative aspect-[16/5] bg-muted">
+          <div className="relative aspect-16/5 bg-muted">
             <Image
               src={f.coverImage}
               alt=""

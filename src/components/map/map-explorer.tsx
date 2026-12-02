@@ -260,7 +260,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
         <SelectTrigger aria-label={t.map.city} size="sm" className="h-11 min-w-24 border-line md:h-9 bg-surface font-medium text-ink">
           <SelectValue placeholder={origin.source === "gps" ? t.common.myLocation : t.map.city} />
         </SelectTrigger>
-        <SelectContent className="z-[1100]">
+        <SelectContent className="z-1100">
           {cities.map((c) => (
             <SelectItem key={c.id} value={c.slug}>
               {pickName(locale, c.name, c.nameEn)}
@@ -273,7 +273,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
         <SelectTrigger aria-label={t.map.distance} size="sm" className="h-11 border-line md:h-9 bg-surface font-medium text-ink">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent className="z-[1100]">
+        <SelectContent className="z-1100">
           {RADIUS_OPTIONS.map((km) => (
             <SelectItem key={km} value={String(km)}>
               {radiusLabel(km)}
@@ -306,7 +306,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
           )}
         </MapBoundary>
         {/* مدخل المنشآت (الشاشات الكبيرة): بطاقة عائمة في الجهة المقابلة للوحة */}
-        <div className="hero-surface absolute end-5 top-4 z-[500] hidden w-[330px] flex-col gap-3 overflow-hidden rounded-card p-4 shadow-float md:flex">
+        <div className="hero-surface absolute inset-e-5 top-4 z-500 hidden w-82.5 flex-col gap-3 overflow-hidden rounded-card p-4 shadow-float md:flex">
           <div className="relative flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15">
               <Building2 aria-hidden className="size-5" />
@@ -334,7 +334,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
           </div>
         </div>
         {/* أدوات الخريطة في الجهة المقابلة للوحة: التكبير والتصغير ثم «موقعي» */}
-        <div className="absolute end-3 bottom-[calc(var(--sheet-peek)+14px)] z-[500] flex flex-col items-end gap-2 md:end-5 md:bottom-6">
+        <div className="absolute inset-e-3 bottom-[calc(var(--sheet-peek)+14px)] z-500 flex flex-col items-end gap-2 md:inset-e-5 md:bottom-6">
           {map && (
             <div
               role="group"
@@ -373,7 +373,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
       </main>
 
       {/* اللوحة: في الشاشات الكبيرة بطاقة عائمة في بداية السطر، وفي الهاتف رأس عائم + لوحة سفلية */}
-      <aside className="pointer-events-none absolute inset-x-0 top-0 z-[700] flex flex-col md:inset-y-4 md:start-4 md:end-auto md:w-[440px] md:overflow-hidden md:rounded-card md:border md:border-line md:bg-background md:shadow-float md:pointer-events-auto">
+      <aside className="pointer-events-none absolute inset-x-0 top-0 z-700 flex flex-col md:inset-y-4 md:inset-s-4 md:inset-e-auto md:w-110 md:overflow-hidden md:rounded-card md:border md:border-line md:bg-background md:shadow-float md:pointer-events-auto">
         <header className="pointer-events-none flex min-w-0 flex-col gap-2.5 p-3 md:pointer-events-auto md:gap-3.5 md:border-b md:border-line md:bg-surface md:p-4">
           {/* هوية المنصة وأدواتها (الشاشات الكبيرة): لوح الإرشاد */}
           <div className="hero-surface -mx-4 -mt-4 hidden items-center gap-1 px-4 py-3.5 md:flex">
@@ -397,7 +397,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
               <Label htmlFor="map-search" className="sr-only">
                 {t.common.search}
               </Label>
-              <Search aria-hidden className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
+              <Search aria-hidden className="pointer-events-none absolute inset-s-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
               <Input
                 id="map-search"
                 name="q"
@@ -432,7 +432,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
                   openNow ? "border-2 border-ink bg-signal-soft" : "border-line bg-surface hover:border-primary",
                 )}
               >
-                <span aria-hidden className="size-2.5 rounded-[2px] bg-open" />
+                <span aria-hidden className="size-2.5 rounded-xs bg-open" />
                 {t.common.openNow}
               </button>
               <EmergencyLink compact className="h-10" />
