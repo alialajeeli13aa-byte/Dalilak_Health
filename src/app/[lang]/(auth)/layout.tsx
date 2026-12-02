@@ -4,6 +4,7 @@ import { getI18n } from "@/i18n/server";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme";
+import { Illustration } from "@/components/layout/illustration";
 
 /** صفحات الدخول والتسجيل: النموذج في جهة، وتعريف بالمنصة في الجهة الأخرى (الشاشات الكبيرة) */
 export default async function AuthLayout({ children }: LayoutProps<"/[lang]">) {
@@ -27,10 +28,6 @@ export default async function AuthLayout({ children }: LayoutProps<"/[lang]">) {
       </div>
 
       <aside className="hero-surface relative hidden overflow-hidden lg:flex lg:flex-col lg:justify-center lg:px-14">
-        {/* زخرفة هادئة: دبوس الشعار مكبّراً بشفافية */}
-        <svg viewBox="0 0 32 32" aria-hidden className="pointer-events-none absolute -end-24 -bottom-24 size-[28rem] opacity-[0.07]">
-          <path d="M16 2C10 2 5.5 6.6 5.5 12.4 5.5 20 16 30 16 30s10.5-10 10.5-17.6C26.5 6.6 22 2 16 2Z" fill="currentColor" />
-        </svg>
         <div className="relative flex max-w-md flex-col gap-8">
           <h2 className="text-[2.25rem] leading-tight font-bold">{t.auth.brandHeading}</h2>
           <ul className="flex flex-col gap-4">
@@ -41,6 +38,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/[lang]">) {
               </li>
             ))}
           </ul>
+          <Illustration name="welcome-facilities" className="w-full max-w-sm" />
         </div>
       </aside>
     </div>

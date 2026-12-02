@@ -5,6 +5,7 @@ import { useI18n } from "@/i18n/client";
 import { COMING_SOON_TYPES, FACILITY_TYPES, type FacilityType } from "@/lib/strings";
 import { cn } from "@/lib/utils";
 import { TypeIcon } from "@/components/facility/type-icon";
+import { TYPE_COLORS } from "@/components/facility/type-shapes";
 
 type Props = {
   value: FacilityType[];
@@ -12,8 +13,8 @@ type Props = {
 };
 
 /**
- * الأقسام في الشاشات الكبيرة: شبكة لوحات بيضاء، في كل واحدة الشكل المصمت للقسم.
- * المختار: خلفية صفراء خفيفة مع حد بلون اللوح (الأصفر وحده لا يكفي تبايناً على الأبيض).
+ * الأقسام في الشاشات الكبيرة: بلاطة ممتلئة بلون القسم، فيها شكله الأبيض، والاسم تحتها.
+ * المختار: حلقة صفراء حول البلاطة وعلامة صح، والاسم بوزن أعرض (الأصفر = «هنا» في كل الواجهة).
  */
 export function CategoryGrid({ value, onToggle }: Props) {
   const { t } = useI18n();
@@ -29,7 +30,7 @@ export function CategoryGrid({ value, onToggle }: Props) {
           </button>
         )}
       </div>
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-x-2 gap-y-3">
         {FACILITY_TYPES.map((type) => {
           const active = value.includes(type);
           const soon = COMING_SOON_TYPES.includes(type);
@@ -40,18 +41,25 @@ export function CategoryGrid({ value, onToggle }: Props) {
               aria-pressed={active}
               disabled={soon}
               onClick={() => onToggle(type)}
-              className={cn(
-                "relative flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-lg border bg-surface px-1.5 py-2 text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100",
-                active ? "border-2 border-ink bg-signal-soft" : "border-line hover:border-primary",
-              )}
+              className="group/tile flex min-h-11 flex-col items-center gap-1.5 rounded-card px-1 py-1 text-center disabled:opacity-50"
             >
-              <TypeIcon type={type} className="size-9" />
-              <span className="text-[0.8125rem] leading-tight font-semibold">{t.types[type]}</span>
-              {active && (
-                <span aria-hidden className="absolute end-1.5 top-1.5 grid size-4 place-items-center rounded-[3px] bg-ink text-signal">
-                  <Check className="size-3" strokeWidth={3} />
-                </span>
-              )}
+              <span
+                style={{ backgroundColor: TYPE_COLORS[type] }}
+                className={cn(
+                  "relative grid size-14 place-items-center rounded-2xl transition-[transform,box-shadow] duration-150 group-hover/tile:ring-2 group-hover/tile:ring-line-strong group-active/tile:scale-95 group-disabled/tile:scale-100",
+                  active && "ring-3 ring-signal ring-offset-2 ring-offset-surface group-hover/tile:ring-3 group-hover/tile:ring-signal",
+                )}
+              >
+                <TypeIcon type={type} inverse className="size-8" />
+                {active && (
+                  <span aria-hidden className="absolute -end-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-ink text-signal">
+                    <Check className="size-3" strokeWidth={3} />
+                  </span>
+                )}
+              </span>
+              <span className={cn("text-[0.8125rem] leading-tight", active ? "font-bold text-ink" : "font-semibold text-ink-muted")}>
+                {t.types[type]}
+              </span>
             </button>
           );
         })}
@@ -111,8 +119,8 @@ export function CategoryChips({
             onClick={() => onToggle(type)}
             className={plate}
           >
-            <span className={cn(tile(active), "rounded-[10px]")}>
-              <TypeIcon type={type} className="size-11" />
+            <span style={{ backgroundColor: TYPE_COLORS[type] }} className={cn(tile(active), "rounded-xl")}>
+              <TypeIcon type={type} inverse className="size-7" />
             </span>
             <span className={label(active)}>{t.types[type]}</span>
           </button>

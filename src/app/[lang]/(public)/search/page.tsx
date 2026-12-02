@@ -5,6 +5,7 @@ import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { fmt, getDictionary, localeFrom, localizePath, pickName, plural } from "@/i18n";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/layout/illustration";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FacilityCard, FacilityCardSkeleton } from "@/components/facility/facility-card";
@@ -87,12 +88,16 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
 
   if (facilities.length === 0 && doctors.length === 0) {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-card border border-dashed border-line bg-surface p-5">
-        <p>{fmt(t.search.noResults, { q })}</p>
-        <Button asChild variant="outline">
-          <Link href="/">{t.search.browseMap}</Link>
-        </Button>
-      </div>
+      <EmptyState
+        illustration="empty-search"
+        actions={
+          <Button asChild variant="outline">
+            <Link href="/">{t.search.browseMap}</Link>
+          </Button>
+        }
+      >
+        <p className="text-ink">{fmt(t.search.noResults, { q })}</p>
+      </EmptyState>
     );
   }
 

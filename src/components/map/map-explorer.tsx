@@ -12,6 +12,7 @@ import { pickName, plural } from "@/i18n";
 import { ACTIVE_FACILITY_TYPES, type FacilityType } from "@/lib/strings";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/layout/illustration";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -461,21 +462,25 @@ export function MapExplorer({ cities }: { cities: City[] }) {
             )}
 
             {loadState === "ready" && facilities.length === 0 && (
-              <div className="flex flex-col items-start gap-3 rounded-card border border-dashed border-line bg-surface p-5">
-                <p>{openNow ? t.map.emptyOpenNow : t.map.empty}</p>
-                <div className="flex flex-wrap gap-2">
-                  {nextRadius && (
-                    <Button variant="outline" onClick={() => setRadiusKm(nextRadius)}>
-                      {fmt(t.map.expandTo, { label: radiusLabel(nextRadius) })}
-                    </Button>
-                  )}
-                  {openNow && (
-                    <Button variant="ghost" onClick={() => setOpenNow(false)}>
-                      {t.map.showClosed}
-                    </Button>
-                  )}
-                </div>
-              </div>
+              <EmptyState
+                illustration="empty-search"
+                actions={
+                  <>
+                    {nextRadius && (
+                      <Button variant="outline" onClick={() => setRadiusKm(nextRadius)}>
+                        {fmt(t.map.expandTo, { label: radiusLabel(nextRadius) })}
+                      </Button>
+                    )}
+                    {openNow && (
+                      <Button variant="ghost" onClick={() => setOpenNow(false)}>
+                        {t.map.showClosed}
+                      </Button>
+                    )}
+                  </>
+                }
+              >
+                <p className="text-ink">{openNow ? t.map.emptyOpenNow : t.map.empty}</p>
+              </EmptyState>
             )}
 
             {shown.length > 0 && (

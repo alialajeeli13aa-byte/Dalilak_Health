@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { WifiOff } from "lucide-react";
 import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { getDictionary, localeFrom } from "@/i18n";
 import { Button } from "@/components/ui/button";
+import { Illustration } from "@/components/layout/illustration";
 import { EMERGENCY_NUMBERS } from "@/lib/emergency";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/~offline">): Promise<Metadata> {
@@ -15,9 +15,7 @@ export default async function OfflinePage() {
   const { t } = await getI18n();
   return (
     <main id="main" className="mx-auto flex w-full max-w-md flex-1 flex-col items-start justify-center gap-4 px-4 py-10">
-      <span className="grid size-14 place-items-center rounded-lg bg-muted text-ink-muted">
-        <WifiOff aria-hidden className="size-7" />
-      </span>
+      <Illustration name="offline" className="w-full max-w-[280px]" priority />
       <h1 className="text-2xl font-bold">{t.offline.title}</h1>
       <p className="text-ink-muted">{t.offline.body}</p>
       <div className="flex flex-wrap gap-2">

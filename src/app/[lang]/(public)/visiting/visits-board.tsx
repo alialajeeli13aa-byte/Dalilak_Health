@@ -6,6 +6,7 @@ import { useI18n } from "@/i18n/client";
 import { pickName } from "@/i18n";
 import { VisitsList } from "@/components/facility/visits-list";
 import { CityChips } from "@/components/layout/city-chips";
+import { EmptyState } from "@/components/layout/illustration";
 
 export function VisitsBoard({ visits }: { visits: PublicVisit[] }) {
   const { t, locale } = useI18n();
@@ -27,7 +28,7 @@ export function VisitsBoard({ visits }: { visits: PublicVisit[] }) {
   const shown = city ? visits.filter((v) => v.facility.citySlug === city) : visits;
 
   if (visits.length === 0) {
-    return <p className="rounded-card border border-dashed border-line bg-surface p-6 text-ink-muted">{t.visitingPage.none}</p>;
+    return <EmptyState illustration="visiting-doctor">{t.visitingPage.none}</EmptyState>;
   }
 
   return (

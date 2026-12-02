@@ -1,15 +1,24 @@
 import type { FacilityType } from "@/lib/strings";
 import { cn } from "@/lib/utils";
-import { typeShapeMarkup } from "./type-shapes";
+import { typeShapeInverseMarkup, typeShapeMarkup } from "./type-shapes";
 
-export function TypeIcon({ type, className = "size-6" }: { type: FacilityType; className?: string }) {
+/** inverse: الشكل أبيض والرمز ملوّن، فوق خلفية بلون القسم */
+export function TypeIcon({
+  type,
+  className = "size-6",
+  inverse = false,
+}: {
+  type: FacilityType;
+  className?: string;
+  inverse?: boolean;
+}) {
   return (
     <svg
       viewBox="0 0 32 32"
       aria-hidden
       className={className}
       // محتوى ثابت من type-shapes، مش من المستخدم
-      dangerouslySetInnerHTML={{ __html: typeShapeMarkup(type) }}
+      dangerouslySetInnerHTML={{ __html: inverse ? typeShapeInverseMarkup(type) : typeShapeMarkup(type) }}
     />
   );
 }

@@ -37,6 +37,11 @@ const GLYPHS: Record<FacilityType, string> = {
   pharmacy: '<path d="M14.6 10.5h2.8v4.1h4.1v2.8h-4.1v4.1h-2.8v-4.1h-4.1v-2.8h4.1Z"/>',
 };
 
+/** الشكل أبيض والرمز بلون القسم: للبلاطات الممتلئة بلون القسم (الشكل يبقى ظاهراً لضعاف تمييز الألوان) */
+export function typeShapeInverseMarkup(type: FacilityType): string {
+  return `<g fill="#FFFFFF">${OUTLINES[type]}</g><g fill="${TYPE_COLORS[type]}">${GLYPHS[type]}</g>`;
+}
+
 export function typeShapeMarkup(type: FacilityType): string {
   return `<g fill="${TYPE_COLORS[type]}">${OUTLINES[type]}</g><g fill="#FFFFFF">${GLYPHS[type]}</g>`;
 }

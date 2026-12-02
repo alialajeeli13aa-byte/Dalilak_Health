@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { MapPin, Plane } from "lucide-react";
@@ -6,11 +7,11 @@ import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { alternatesFor, fmt, getDictionary, localeFrom, pickName, plural } from "@/i18n";
 import { CallButton, DirectionsButton } from "@/components/facility/contact-actions";
-import { DoctorAvatar } from "@/components/facility/doctor-avatar";
 import { DoctorToday } from "@/components/facility/doctor-today";
 import { LiveStatus } from "@/components/facility/live-status";
 import { TypeBadgeIcon } from "@/components/facility/type-icon";
 import { VisitsList } from "@/components/facility/visits-list";
+import { Illustration } from "@/components/layout/illustration";
 import { PublicShell } from "@/components/layout/public-shell";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getDoctorDetails, getDoctorSlugs } from "@/lib/data/public";
@@ -86,20 +87,40 @@ async function DoctorContent({ params }: Pick<PageProps<"/[lang]/d/[slug]">, "pa
     <article className="flex flex-col gap-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
 
-      <header className="flex flex-col gap-4 rounded-card border border-line bg-surface shadow-card p-5 sm:flex-row sm:items-center md:p-7">
-        <DoctorAvatar photo={d.photo} size="lg" />
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-2xl font-bold md:text-[2.25rem] md:leading-tight">
+      {/* رأس على لوح الإرشاد: الاسم والتخصص في جهة، والصورة (أو رسمة محايدة) في الجهة الأخرى */}
+      <header className="hero-surface grid overflow-hidden rounded-card md:grid-cols-[minmax(0,1fr)_260px]">
+        <div className="flex flex-col gap-3 p-5 md:p-8">
+          <p className="w-fit rounded-full bg-board-ink/10 px-3 py-1 text-sm font-semibold">{specialty}</p>
+          <h1 className="text-[1.75rem] leading-tight font-bold md:text-[2.25rem]">
             {t.common.doctorPrefix} {name}
           </h1>
-          <p className="text-lg text-ink-muted">
-            {specialty}
-            {d.title ? ` · ${d.title}` : ""}
-          </p>
+          <ul className="flex flex-wrap gap-2 text-sm">
+            {d.title && <li className="rounded-full border border-board-ink/25 px-3 py-1">{d.title}</li>}
+            <li className="rounded-full border border-board-ink/25 px-3 py-1">{plural(locale, d.places.length, t.doctorPage.workplaces)}</li>
+            {d.visits.length > 0 && (
+              <li className="rounded-full border border-board-ink/25 px-3 py-1">
+                {t.doctorPage.upcomingVisits} · <span className="font-bold tabular-nums">{d.visits.length}</span>
+              </li>
+            )}
+          </ul>
           {d.bio && (
-            <p dir="auto" className="max-w-2xl">
+            <p dir="auto" className="max-w-2xl text-board-ink/85">
               {d.bio}
             </p>
+          )}
+        </div>
+        <div className="flex items-end justify-center px-5 pb-5 md:px-0 md:pt-6 md:pe-6 md:pb-0">
+          {d.photo ? (
+            <Image
+              src={d.photo}
+              alt=""
+              width={240}
+              height={280}
+              unoptimized={d.photo.startsWith("data:")}
+              className="aspect-[6/7] w-44 rounded-card bg-board-ink/10 object-cover md:w-full md:rounded-b-none"
+            />
+          ) : (
+            <Illustration name="doctor-portrait" className="w-44 md:w-full" />
           )}
         </div>
       </header>

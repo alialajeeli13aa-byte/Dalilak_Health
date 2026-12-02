@@ -10,6 +10,7 @@ import { dutyDayLabel, dutyTimeRange } from "@/components/facility/duty-schedule
 import { LiveStatus } from "@/components/facility/live-status";
 import { TypeBadgeIcon } from "@/components/facility/type-icon";
 import { CityChips } from "@/components/layout/city-chips";
+import { EmptyState } from "@/components/layout/illustration";
 import { Skeleton } from "@/components/ui/skeleton";
 import { facilityPath } from "@/lib/links";
 import { useNow } from "@/lib/use-now";
@@ -41,7 +42,7 @@ export function DutyBoard({ cities }: { cities: CityGroup[] }) {
   const city = cities.find((c) => c.slug === (chosen ?? stored)) ?? cities[0];
 
   if (!city) {
-    return <p className="rounded-card border border-dashed border-line bg-surface p-6 text-ink-muted">{t.onDutyPage.none}</p>;
+    return <EmptyState illustration="night-pharmacy">{t.onDutyPage.none}</EmptyState>;
   }
 
   return (

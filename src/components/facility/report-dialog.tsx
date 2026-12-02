@@ -7,6 +7,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { translateMessage } from "@/i18n";
 import { Button } from "@/components/ui/button";
+import { Illustration } from "@/components/layout/illustration";
 import {
   Dialog,
   DialogContent,
@@ -71,6 +72,7 @@ export function ReportDialog({ facilityId, facilityName }: { facilityId: string;
       <DialogContent className="sm:max-w-md">
         {sent ? (
           <>
+            <Illustration name="report-sent" className="mx-auto w-full max-w-[220px]" />
             <DialogHeader>
               <DialogTitle>{t.report.thanksTitle}</DialogTitle>
               <DialogDescription>{t.report.thanksBody}</DialogDescription>
