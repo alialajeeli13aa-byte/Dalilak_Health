@@ -9,6 +9,7 @@ import { useI18n } from "@/i18n/client";
 import { pickName } from "@/i18n";
 import { facilityPinIcon, userLocationIcon } from "./pins";
 import { BaseTiles } from "./base-tiles";
+import { FreshMap } from "./fresh-map";
 import { LIBYA_MAP_OPTIONS } from "./tiles";
 
 export type LatLng = { lat: number; lng: number };
@@ -129,43 +130,45 @@ export default function FacilityMap({
   return (
     // Leaflet نفسه يفترض اتجاه LTR
     <div dir="ltr" className="size-full">
-      <MapContainer
-        {...view}
-        className="size-full"
-        zoomControl={false}
-        attributionControl={false}
-        {...LIBYA_MAP_OPTIONS}
-      >
-        <BaseTiles />
-        {onReady && <MapHandle onReady={onReady} />}
-        {/* في الجهة المقابلة للوحة العائمة */}
-        <AttributionControl position={rtl ? "bottomleft" : "bottomright"} prefix={false} />
-        <ViewController center={center} zoom={zoom} />
-        <FitResults facilities={facilities} origin={center} fitKey={fitKey} initialKey={initial?.key ?? null} />
-        <SelectedPanner facility={selected} />
-        {userLocation && (
-          // «أنت هنا»: مربع أصفر بإطار بلون اللوح (CLAUDE.md §4)
-          <Marker
-            position={[userLocation.lat, userLocation.lng]}
-            icon={userLocationIcon()}
-            interactive={false}
-            keyboard={false}
-            zIndexOffset={500}
-          />
-        )}
-        {facilities.map((f) => (
-          <Marker
-            key={f.id}
-            position={[f.lat, f.lng]}
-            icon={facilityPinIcon(f.type, f.id === selectedId ? 48 : 38, f.id === selectedId)}
-            title={pickName(locale, f.name, f.nameEn)}
-            alt={pickName(locale, f.name, f.nameEn)}
-            keyboard
-            zIndexOffset={f.id === selectedId ? 1000 : 0}
-            eventHandlers={{ click: () => onSelect(f.id) }}
-          />
-        ))}
-      </MapContainer>
+      <FreshMap>
+        <MapContainer
+          {...view}
+          className="size-full"
+          zoomControl={false}
+          attributionControl={false}
+          {...LIBYA_MAP_OPTIONS}
+        >
+          <BaseTiles />
+          {onReady && <MapHandle onReady={onReady} />}
+          {/* في الجهة المقابلة للوحة العائمة */}
+          <AttributionControl position={rtl ? "bottomleft" : "bottomright"} prefix={false} />
+          <ViewController center={center} zoom={zoom} />
+          <FitResults facilities={facilities} origin={center} fitKey={fitKey} initialKey={initial?.key ?? null} />
+          <SelectedPanner facility={selected} />
+          {userLocation && (
+            // «أنت هنا»: مربع أصفر بإطار بلون اللوح (CLAUDE.md §4)
+            <Marker
+              position={[userLocation.lat, userLocation.lng]}
+              icon={userLocationIcon()}
+              interactive={false}
+              keyboard={false}
+              zIndexOffset={500}
+            />
+          )}
+          {facilities.map((f) => (
+            <Marker
+              key={f.id}
+              position={[f.lat, f.lng]}
+              icon={facilityPinIcon(f.type, f.id === selectedId ? 48 : 38, f.id === selectedId)}
+              title={pickName(locale, f.name, f.nameEn)}
+              alt={pickName(locale, f.name, f.nameEn)}
+              keyboard
+              zIndexOffset={f.id === selectedId ? 1000 : 0}
+              eventHandlers={{ click: () => onSelect(f.id) }}
+            />
+          ))}
+        </MapContainer>
+      </FreshMap>
     </div>
   );
 }

@@ -7,6 +7,7 @@ import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import type { FacilityType } from "@/lib/strings";
 import { facilityPinIcon } from "./pins";
 import { BaseTiles } from "./base-tiles";
+import { FreshMap } from "./fresh-map";
 import { LIBYA_MAP_OPTIONS } from "./tiles";
 
 type Props = {
@@ -36,22 +37,24 @@ export default function LocationPicker({ lat, lng, type, onChange }: Props) {
   const icon = facilityPinIcon(type, 48, true);
   return (
     <div dir="ltr" className="size-full">
-      <MapContainer center={[lat, lng]} zoom={15} className="size-full" {...LIBYA_MAP_OPTIONS}>
-        <BaseTiles />
-        <ClickHandler onChange={onChange} />
-        <Recenter lat={lat} lng={lng} />
-        <Marker
-          position={[lat, lng]}
-          icon={icon}
-          draggable
-          eventHandlers={{
-            dragend: (e) => {
-              const p = (e.target as L.Marker).getLatLng();
-              onChange({ lat: round(p.lat), lng: round(p.lng) });
-            },
-          }}
-        />
-      </MapContainer>
+      <FreshMap>
+        <MapContainer center={[lat, lng]} zoom={15} className="size-full" {...LIBYA_MAP_OPTIONS}>
+          <BaseTiles />
+          <ClickHandler onChange={onChange} />
+          <Recenter lat={lat} lng={lng} />
+          <Marker
+            position={[lat, lng]}
+            icon={icon}
+            draggable
+            eventHandlers={{
+              dragend: (e) => {
+                const p = (e.target as L.Marker).getLatLng();
+                onChange({ lat: round(p.lat), lng: round(p.lng) });
+              },
+            }}
+          />
+        </MapContainer>
+      </FreshMap>
     </div>
   );
 }
