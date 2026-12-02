@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Plane } from "lucide-react";
 import { getI18n } from "@/i18n/server";
 import { alternatesFor, getDictionary, localeFrom } from "@/i18n";
 import { PageIntro } from "@/components/layout/page-intro";
@@ -22,12 +21,7 @@ export default async function VisitingPage() {
   return (
     <PublicShell>
       <div className="flex flex-col gap-6">
-        <PageIntro
-          icon={<Plane aria-hidden className="size-4 rtl:-scale-x-100" />}
-          eyebrow={t.visitingPage.eyebrow}
-          title={t.visitingPage.title}
-          intro={t.visitingPage.intro}
-        />
+        <PageIntro title={t.visitingPage.title} intro={t.visitingPage.intro} />
         <VisitsBoard visits={visits} />
       </div>
     </PublicShell>

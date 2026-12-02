@@ -134,16 +134,13 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
             />
           </div>
         ) : (
-          // دون صورة غلاف: شريط بلون القسم مع شكله مكبّراً
+          // دون صورة غلاف: شريط مسطّح بلون القسم الخفيف مع شكله مكبّراً (التدرّج محصور في .hero-surface — §4)
           <div
             aria-hidden
             className="relative h-28 overflow-hidden md:h-36"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.16) 1px, transparent 0), linear-gradient(135deg, ${TYPE_COLORS[f.type]}, color-mix(in srgb, ${TYPE_COLORS[f.type]} 55%, #06b6d4))`,
-              backgroundSize: "22px 22px, 100% 100%",
-            }}
+            style={{ backgroundColor: `color-mix(in srgb, ${TYPE_COLORS[f.type]} 14%, var(--surface))` }}
           >
-            <TypeIcon type={f.type} className="absolute end-8 -bottom-14 size-48 -rotate-12 opacity-25 brightness-0 invert" />
+            <TypeIcon type={f.type} className="absolute end-8 -bottom-14 size-48 -rotate-12 opacity-20" />
           </div>
         )}
         <div className="flex flex-col gap-5 p-5 pt-0 md:flex-row md:items-end md:justify-between md:p-7 md:pt-0">
@@ -165,9 +162,6 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
             <div className="flex min-w-0 flex-col gap-2">
               <h1 className="text-2xl leading-tight font-bold md:text-[2.25rem]">
                 {name}
-                {f.showVerified && (
-                  <BadgeCheck aria-label={t.common.verified} className="ms-2 inline size-6 align-[-3px] text-primary" />
-                )}
               </h1>
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-ink-muted">
                 <span
@@ -180,7 +174,10 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
                 {f.showVerified && (
                   <>
                     <span aria-hidden>·</span>
-                    <span className="font-medium text-primary">{t.common.verified}</span>
+                    <span className="inline-flex items-center gap-1 font-medium text-primary">
+                      <BadgeCheck aria-hidden className="size-4" />
+                      {t.common.verified}
+                    </span>
                   </>
                 )}
               </p>
@@ -197,14 +194,6 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="flex min-w-0 flex-col gap-6">
-          {f.description && (
-            <Section title={t.facility.about} icon={<Info aria-hidden />}>
-              <p dir="auto" className="whitespace-pre-line text-ink">
-                {f.description}
-              </p>
-            </Section>
-          )}
-
           {isPharmacy && (
             <Section title={t.facility.dutySchedule} icon={<Moon aria-hidden />}>
               <DutySchedule duties={f.duties} />
@@ -214,6 +203,15 @@ async function FacilityContent({ params }: Pick<PageProps<"/[lang]/f/[slug]">, "
           <Section title={t.facility.hours} icon={<Clock aria-hidden />} flush>
             <HoursTable hours={f.hours} is24_7={f.is24_7} />
           </Section>
+
+          {/* بعد ساعات العمل: المستعجل يسأل «هل هي مفتوحة؟» قبل الوصف */}
+          {f.description && (
+            <Section title={t.facility.about} icon={<Info aria-hidden />}>
+              <p dir="auto" className="whitespace-pre-line text-ink">
+                {f.description}
+              </p>
+            </Section>
+          )}
 
           {f.visits && f.visits.length > 0 && (
             <Section title={t.facility.visiting} icon={<Plane aria-hidden />} id="visits">

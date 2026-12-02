@@ -40,8 +40,9 @@ const GLYPHS: Record<FacilityType, string> = {
 /** SVG كامل كنص — للعلامات على الخريطة (L.divIcon) */
 export function typeSvg(type: FacilityType, size: number, opts: { selected?: boolean } = {}): string {
   const color = TYPE_COLORS[type];
-  const stroke = opts.selected ? "#0B1220" : "#FFFFFF";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><g fill="${color}" stroke="${stroke}" stroke-width="${opts.selected ? 2.5 : 2}">${OUTLINES[type]}</g><g fill="#FFFFFF">${GLYPHS[type]}</g></svg>`;
+  // المختارة بإطار أصفر (المعنى نفسه في كل الواجهة: «هنا»)، والباقي بإطار أبيض
+  const stroke = opts.selected ? "#F5B800" : "#FFFFFF";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><g fill="${color}" stroke="${stroke}" stroke-width="${opts.selected ? 3 : 2}">${OUTLINES[type]}</g><g fill="#FFFFFF">${GLYPHS[type]}</g></svg>`;
 }
 
 export function typeShapeMarkup(type: FacilityType): string {

@@ -23,7 +23,15 @@ type Props = {
   onSelect: (id: string) => void;
   /** يتغيّر مع كل نتيجة جديدة: تتكبّر الخريطة على المنشآت الظاهرة */
   fitKey: string | null;
+  /** يُستدعى عند جاهزية الخريطة، حتى تتحكم بها أزرار خارجها (التكبير والتصغير) */
+  onReady?: (map: L.Map) => void;
 };
+
+function MapHandle({ onReady }: { onReady: (map: L.Map) => void }) {
+  const map = useMap();
+  useEffect(() => onReady(map), [map, onReady]);
+  return null;
+}
 
 const iconCache = new Map<string, L.DivIcon>();
 function markerIcon(type: FacilityType, selected: boolean): L.DivIcon {
@@ -57,7 +65,8 @@ function fitOptions(): L.FitBoundsOptions {
   const rtl = document.documentElement.dir === "rtl";
   const side = mobile ? 24 : 480;
   return {
-    paddingTopLeft: [rtl || mobile ? 24 : side, mobile ? 150 : 24],
+    // الهاتف: لوح الإرشاد (البحث + الأقسام) ودخول المنشآت يغطيان نحو 220px من الأعلى
+    paddingTopLeft: [rtl || mobile ? 24 : side, mobile ? 220 : 24],
     paddingBottomRight: [rtl ? side : 24, mobile ? 200 : 24],
     maxZoom: 15,
     animate: !reduce,
@@ -113,7 +122,16 @@ function SelectedPanner({ facility }: { facility: FacilitySummary | undefined })
   return null;
 }
 
-export default function FacilityMap({ facilities, center, zoom, userLocation, selectedId, onSelect, fitKey }: Props) {
+export default function FacilityMap({
+  facilities,
+  center,
+  zoom,
+  userLocation,
+  selectedId,
+  onSelect,
+  fitKey,
+  onReady,
+}: Props) {
   const { locale } = useI18n();
   const selected = useMemo(() => facilities.find((f) => f.id === selectedId), [facilities, selectedId]);
   const rtl = locale === "ar";
@@ -137,6 +155,7 @@ export default function FacilityMap({ facilities, center, zoom, userLocation, se
         {...LIBYA_MAP_OPTIONS}
       >
         <BaseTiles />
+        {onReady && <MapHandle onReady={onReady} />}
         {/* في الجهة المقابلة للوحة العائمة */}
         <AttributionControl position={rtl ? "bottomleft" : "bottomright"} prefix={false} />
         <ViewController center={center} zoom={zoom} />
@@ -146,7 +165,8 @@ export default function FacilityMap({ facilities, center, zoom, userLocation, se
           <CircleMarker
             center={[userLocation.lat, userLocation.lng]}
             radius={8}
-            pathOptions={{ color: "#FFFFFF", weight: 3, fillColor: "#2563EB", fillOpacity: 1 }}
+            // «أنت هنا»: أصفر بإطار بلون اللوح (CLAUDE.md §4)
+            pathOptions={{ color: "#0E2A30", weight: 3, fillColor: "#F5B800", fillOpacity: 1 }}
           />
         )}
         {facilities.map((f) => (

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Moon } from "lucide-react";
 import { getI18n } from "@/i18n/server";
 import { alternatesFor, getDictionary, localeFrom, pickName } from "@/i18n";
 import { PageIntro } from "@/components/layout/page-intro";
@@ -26,7 +25,7 @@ export default async function OnDutyPage() {
   return (
     <PublicShell>
       <div className="flex flex-col gap-6">
-        <PageIntro icon={<Moon aria-hidden className="size-4" />} eyebrow={t.onDutyPage.eyebrow} title={t.onDutyPage.title} intro={t.onDutyPage.intro} />
+        <PageIntro title={t.onDutyPage.title} intro={t.onDutyPage.intro} />
         <DutyBoard
           cities={byCity.map(({ city, pharmacies }) => ({ slug: city.slug, name: pickName(locale, city.name, city.nameEn), pharmacies }))}
         />

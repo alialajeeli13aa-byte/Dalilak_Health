@@ -7,10 +7,10 @@ const DOT_CLASS: Record<OpenStatus, string> = {
   closed: "bg-closed",
 };
 
-const PILL_CLASS: Record<OpenStatus, string> = {
-  open: "bg-open/12 text-open-text",
-  closing: "bg-closing/14 text-closing-text",
-  closed: "bg-closed/14 text-closed-text",
+const TEXT_CLASS: Record<OpenStatus, string> = {
+  open: "text-open-text",
+  closing: "text-closing-text",
+  closed: "text-closed-text",
 };
 
 type OpenStatusProps = {
@@ -21,18 +21,18 @@ type OpenStatusProps = {
   className?: string;
 };
 
-/** العنصر المميّز في الهوية: الحالة الحية — شارة بخلفية خفيفة ونقطة ملوّنة */
+/** الحالة الحية: إشارة مربعة صغيرة (مثل ضوء اللافتة) بجانب نص عريض — دون خلفية (CLAUDE.md §4) */
 export function OpenStatusBadge({ status, label, size = "sm", className }: OpenStatusProps) {
   return (
     <span
       className={cn(
-        "inline-flex w-fit items-center gap-1.5 rounded-full font-semibold",
-        size === "sm" ? "px-2.5 py-0.5 text-sm" : "px-3.5 py-1.5 text-base",
-        PILL_CLASS[status],
+        "inline-flex w-fit items-center gap-2 font-bold",
+        size === "sm" ? "text-sm" : "text-base",
+        TEXT_CLASS[status],
         className,
       )}
     >
-      <span aria-hidden className={cn("shrink-0 rounded-full", size === "sm" ? "size-2" : "size-2.5", DOT_CLASS[status])} />
+      <span aria-hidden className={cn("shrink-0 rounded-[2px]", size === "sm" ? "size-2.5" : "size-3", DOT_CLASS[status])} />
       {label}
     </span>
   );

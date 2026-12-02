@@ -1,6 +1,6 @@
 import type { FacilityType } from "@/lib/strings";
 import { cn } from "@/lib/utils";
-import { TYPE_COLORS, typeShapeMarkup } from "./type-shapes";
+import { typeShapeMarkup } from "./type-shapes";
 
 export function TypeIcon({ type, className = "size-6" }: { type: FacilityType; className?: string }) {
   return (
@@ -14,18 +14,14 @@ export function TypeIcon({ type, className = "size-6" }: { type: FacilityType; c
   );
 }
 
-/** أيقونة النوع داخل مربع بخلفية خفيفة من لون النوع (للبطاقات ورؤوس الصفحات) */
+/**
+ * المربع الرمزي للقسم (مثل لافتة الطابق): الشكل المصمت بلون القسم مع رمزه الأبيض.
+ * الشكل يختلف لكل قسم حتى لا يعتمد التمييز على اللون وحده (CLAUDE.md §4).
+ */
 export function TypeBadgeIcon({ type, size = "md" }: { type: FacilityType; size?: "md" | "lg" }) {
   return (
-    <span
-      aria-hidden
-      className={cn(
-        "flex shrink-0 items-center justify-center rounded-xl",
-        size === "md" ? "size-11" : "size-16 rounded-2xl",
-      )}
-      style={{ backgroundColor: `color-mix(in srgb, ${TYPE_COLORS[type]} 11%, transparent)` }}
-    >
-      <TypeIcon type={type} className={size === "md" ? "size-7" : "size-10"} />
+    <span aria-hidden className={cn("flex shrink-0 items-center justify-center", size === "md" ? "size-12" : "size-16")}>
+      <TypeIcon type={type} className="size-full" />
     </span>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Readex_Pro } from "next/font/google";
 import { SerwistProvider } from "@serwist/turbopack/react";
 import { DirectionProvider } from "@/components/ui/direction";
 import { DevServiceWorkerReset } from "@/components/layout/dev-sw-reset";
@@ -10,21 +10,12 @@ import { dirOf, getDictionary, isLocale, LOCALES, localizePath } from "@/i18n";
 import { siteUrl } from "@/lib/links";
 import "../globals.css";
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-plex-arabic",
-  subsets: ["arabic"],
+// خط واحد للغتين (CLAUDE.md §4): يغطي العربية واللاتينية، فلا حاجة لخط إنجليزي منفصل
+const readex = Readex_Pro({
+  variable: "--font-readex",
+  subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
-});
-
-// لا نحمّله مسبقاً: الخط العربي يتضمن الحروف اللاتينية، والإنجليزي يُجلب عند الحاجة فقط
-// (يوفّر نحو 70KB قبل أول عرض على الهواتف البطيئة)
-const plexLatin = IBM_Plex_Sans({
-  variable: "--font-plex-latin",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  preload: false,
 });
 
 export function generateStaticParams() {
@@ -49,8 +40,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4F7FB" },
-    { media: "(prefers-color-scheme: dark)", color: "#0A1020" },
+    { media: "(prefers-color-scheme: light)", color: "#F3F5F4" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B1517" },
   ],
 };
 
@@ -71,7 +62,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       lang={lang}
       dir={dir}
       data-theme="light"
-      className={`${plexArabic.variable} ${plexLatin.variable} h-full antialiased`}
+      className={`${readex.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

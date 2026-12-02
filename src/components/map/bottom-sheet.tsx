@@ -84,7 +84,7 @@ export function BottomSheet({
       aria-label={t.map.list}
       style={{ "--sheet-y": dragOffset === null ? SNAP_CSS[snap] : `${dragOffset}px` } as React.CSSProperties}
       className={cn(
-        "pointer-events-auto fixed inset-x-0 bottom-0 z-[600] flex h-[88dvh] flex-col rounded-t-[20px] border-t border-line bg-background shadow-float",
+        "pointer-events-auto fixed inset-x-0 bottom-0 z-[600] flex h-[88dvh] flex-col rounded-t-[14px] border-t border-line bg-background shadow-float",
         "max-md:translate-y-(--sheet-y) motion-safe:transition-transform motion-safe:duration-200",
         dragOffset !== null && "transition-none!",
         "md:relative md:inset-auto md:z-auto md:h-auto md:min-h-0 md:flex-1 md:rounded-none md:border-t-0 md:shadow-none",
@@ -104,10 +104,12 @@ export function BottomSheet({
         className="flex w-full shrink-0 touch-none flex-col items-center gap-2 px-4 pt-2 pb-2 md:pointer-events-none md:items-start md:pt-4"
       >
         <span aria-hidden className="h-1.5 w-10 rounded-full bg-line md:hidden" />
-        <span className="text-base font-semibold" aria-live="polite">
-          {title}
-        </span>
+        <span className="text-lg font-bold">{title}</span>
       </button>
+      {/* إعلان عدد النتائج لقارئ الشاشة: منفصل عن الزر لأن aria-label يغطي محتواه */}
+      <p role="status" className="sr-only">
+        {title}
+      </p>
       {toolbar && <div className="shrink-0 px-4 pb-3">{toolbar}</div>}
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">{children}</div>
     </section>

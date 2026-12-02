@@ -19,8 +19,8 @@ export function FacilityLoginLink({ className, compact = false }: { className?: 
       aria-label={compact ? t.nav.facilityLogin : undefined}
       title={t.nav.facilityLogin}
       className={cn(
-        "inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-primary/30 bg-primary-soft text-sm font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground",
-        compact ? "min-w-10 px-2 min-[380px]:px-2.5" : "px-3",
+        "inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-primary/30 bg-primary-soft text-sm font-semibold text-primary transition-colors md:h-10 hover:border-primary hover:bg-primary hover:text-primary-foreground",
+        compact ? "min-w-11 px-2 min-[380px]:px-2.5" : "px-3",
         className,
       )}
     >

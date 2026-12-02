@@ -12,8 +12,8 @@ export function EmergencyLink({ className, compact = false }: { className?: stri
     <Link
       href="/emergency"
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emergency font-semibold text-emergency-ink transition-opacity hover:opacity-90",
-        compact ? "h-10 px-3 text-sm" : "h-11 px-4",
+        "inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-emergency font-bold text-emergency-ink transition-opacity hover:opacity-90",
+        compact ? "h-11 px-3 text-sm md:h-10" : "h-11 px-4",
         className,
       )}
     >

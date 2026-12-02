@@ -111,7 +111,7 @@ const en: Dictionary = {
     allLibya: "All of Libya",
     km: "{n} km",
     searching: "Searching...",
-    loadFailed: "Couldn't load",
+    loadFailed: "Couldn't load facilities",
     count: {
       zero: "No facilities nearby",
       one: "1 facility nearby",
@@ -125,6 +125,9 @@ const en: Dictionary = {
     showClosed: "Include closed places",
     list: "Facilities list",
     sheetHint: "Tap to expand or collapse the list",
+    zoomControls: "Zoom controls",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
     quickNearestHospital: "Nearest hospital",
     quickOnDuty: "On-duty pharmacy",
     categories: "Categories",
@@ -162,7 +165,7 @@ const en: Dictionary = {
     address: "Address",
     nearbyOnMap: "Show nearby facilities on the map",
     lastUpdated: "Information last updated: {ago}",
-    stale: " — it may be outdated, please call to confirm",
+    stale: "It may be outdated, so call to confirm.",
     metaDescription: "{type} in {city} — {address}. Phone numbers, opening hours and directions.",
     today: "Today",
     closedDay: "Closed",
@@ -173,7 +176,7 @@ const en: Dictionary = {
     allSpecialties: "All specialties",
     specialtyFilter: "Filter by specialty",
     none: "No doctors have been added yet.",
-    scheduleUnknown: "Schedule not set — please call to ask.",
+    scheduleUnknown: "Schedule not set. Call the facility to ask.",
     alsoAt: {
       zero: "",
       one: "Also works at 1 other place",
@@ -195,7 +198,7 @@ const en: Dictionary = {
     workplace: "Workplace",
     workplaces: { zero: "Not working anywhere yet", one: "Works at 1 place", two: "Works at 2 places", few: "Works at {n} places", many: "Works at {n} places" },
     scheduleHere: "Schedule here",
-    scheduleUnknown: "Not set — please call to ask.",
+    scheduleUnknown: "Not set. Call the facility to ask.",
   },
 
   visits: {
@@ -225,7 +228,6 @@ const en: Dictionary = {
   },
 
   onDutyPage: {
-    eyebrow: "Night duty",
     title: "On-duty pharmacies",
     intro: "Pharmacies open tonight according to the duty rota, plus 24-hour pharmacies. Please call before you go.",
     metaDescription: "Pharmacies on duty tonight in Tripoli, Benghazi, Misrata and other cities, with phone numbers and directions.",
@@ -233,7 +235,6 @@ const en: Dictionary = {
   },
 
   visitingPage: {
-    eyebrow: "For a limited time",
     title: "Visiting doctors",
     intro: "Specialists visiting from abroad or other cities for a few days. Book early — appointments fill up fast.",
     metaDescription: "Specialists visiting Libya for a limited time: location, dates and specialty, with booking numbers.",
@@ -246,7 +247,7 @@ const en: Dictionary = {
     metaTitle: "Emergency and ambulance numbers",
     metaDescription: "Emergency numbers in Libya and ambulance services in each city.",
     tapToCall: "Tap a number to call directly.",
-    unverified: "Note: the national numbers below have not yet been confirmed by an official source and must be reviewed before launch.",
+    unverified: "These numbers come from public sources and haven't been confirmed by an official body yet. If a number doesn't answer, call the nearest hospital from the list below.",
     general: "General emergency",
     generalDesc: "Police and ambulance",
     ambulance: "Ambulance",
@@ -293,7 +294,7 @@ const en: Dictionary = {
 
   errorPage: {
     title: "We couldn't show this page",
-    body: "Something went wrong. Please try again in a moment.",
+    body: "This page didn't load because of a problem on our side. Try again, and if it keeps happening, go back to the map.",
   },
 
   report: {
@@ -308,7 +309,7 @@ const en: Dictionary = {
     chooseKind: "Choose what's wrong.",
     thanksTitle: "Thanks — report received",
     thanksBody: "We've notified the facility and the platform team. Once fixed, the page's “last updated” date will change.",
-    ok: "OK",
+    ok: "Close",
     kinds: {
       phone_unreachable: "The number doesn't answer or is wrong",
       closed_permanently: "The facility has closed permanently",
@@ -1086,7 +1087,7 @@ const en: Dictionary = {
     wrongCredentials: "Wrong email or password. Please check and try again.",
     unknownValue: "Unknown value.",
     imageInvalid: "Invalid image.",
-    generic: "Something went wrong. Please try again in a moment.",
+    generic: "This didn't go through because of a problem on our side. Try again in a moment.",
     network: "Couldn't reach the server. Check your connection and try again.",
     wrongCurrentPassword: "The current password is incorrect.",
     passwordMismatch: "The passwords don't match.",

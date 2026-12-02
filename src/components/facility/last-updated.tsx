@@ -17,6 +17,7 @@ export function LastUpdated({ iso }: { iso: string }) {
   return (
     <span className={stale ? "text-closing-text" : undefined}>
       {fmt(t.facility.lastUpdated, { ago: timeAgo(t, locale, iso, now) })}
+      {stale && ". "}
       {stale && t.facility.stale}
     </span>
   );

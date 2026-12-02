@@ -14,19 +14,24 @@
   }
 }
 
-/* ===== رموز الهوية (CLAUDE.md §4): أزرق طبي نظيف بعمق خفيف ===== */
+/* ===== رموز الهوية (CLAUDE.md §4): «لوحات الإرشاد» ===== */
 :root {
-  --bg: #f4f7fb;
+  --bg: #f3f5f4; /* الجدار */
   --surface: #ffffff;
-  --surface-2: #f8fafd; /* خلفية ثانوية داخل البطاقات */
-  --ink: #0b1220;
-  --ink-muted: #556074;
-  --line: #e2e8f1;
-  --primary: #2563eb;
-  --primary-strong: #1d4ed8; /* حالة المرور فوق الأزرار */
+  --surface-2: #f7f9f8; /* خلفية ثانوية داخل البطاقات */
+  --ink: #0e2a30;
+  --ink-muted: #4a6268;
+  --line: #ccd6d3;
+  --primary: #0a6c8f; /* الممر */
+  --primary-strong: #08516b; /* حالة المرور فوق الأزرار */
   --primary-ink: #ffffff; /* النص فوق --primary */
-  --primary-soft: #e3edff;
-  --accent-2: #06b6d4; /* لمسة سماوية للتدرجات */
+  --primary-soft: #ddeef4;
+  --accent-2: var(--primary); /* للتوافق: كان طرف التدرج */
+  --board: #0e2a30; /* لوح الإرشاد: الرؤوس */
+  --board-ink: #ffffff;
+  --signal: #f5b800; /* أنت هنا: الموقع، اليوم، المختار */
+  --signal-ink: #0e2a30;
+  --signal-soft: #fff4cc;
   --open: #16a34a;
   --closing: #d97706;
   --closed: #94a3b8;
@@ -41,11 +46,11 @@
   /* أخطاء النماذج والحذف — منفصل عن --emergency */
   --danger: #b91c1c;
 
-  --muted: #eef2f8;
+  --muted: #e8edeb;
 
-  /* تدرج الرؤوس الترحيبية */
-  --hero-from: #2563eb;
-  --hero-to: #0891b2;
+  /* للتوافق: الرؤوس لوح مسطّح الآن */
+  --hero-from: var(--board);
+  --hero-to: var(--board);
 
   /* أيقونات الخريطة حسب النوع (تباين AA مع النص الأبيض) */
   --type-hospital: #2563eb;
@@ -55,8 +60,9 @@
   --type-specialized-center: #b45309;
   --type-pharmacy: #047857;
 
-  --elevation-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 14px rgb(15 23 42 / 0.05);
-  --elevation-float: 0 12px 32px rgb(15 23 42 / 0.12), 0 2px 6px rgb(15 23 42 / 0.06);
+  /* حدود بدل الظلال: ظل البطاقة شبه معدوم، وظل واحد واضح للعائم فوق الخريطة */
+  --elevation-card: 0 1px 0 rgb(14 42 48 / 0.04);
+  --elevation-float: 0 8px 24px rgb(14 42 48 / 0.18), 0 1px 3px rgb(14 42 48 / 0.12);
 
   /* ===== أسماء shadcn مربوطة برموزنا ===== */
   --background: var(--bg);
@@ -75,23 +81,28 @@
   --border: var(--line);
   --input: var(--line);
   --ring: var(--primary);
-  --radius: 10px;
+  --radius: 8px;
   --sheet-peek: 172px; /* الجزء الظاهر من اللوحة السفلية في الهاتف */
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a1020;
-    --surface: #111a2e;
-    --surface-2: #16213a;
-    --ink: #e7ecf6;
-    --ink-muted: #9aa6bd;
-    --line: #22304b;
-    --primary: #60a5fa;
-    --primary-strong: #93c5fd;
-    --primary-ink: #0a1020;
-    --primary-soft: #172a4d;
-    --accent-2: #22d3ee;
+    --bg: #0b1517;
+    --surface: #13211f;
+    --surface-2: #172826;
+    --ink: #e6eeec;
+    --ink-muted: #9db0ad;
+    --line: #23383b;
+    --primary: #5bc0e3;
+    --primary-strong: #8ad3ec;
+    --primary-ink: #06191d;
+    --primary-soft: #123540;
+    --accent-2: #5bc0e3;
+    --board: #06191d;
+    --board-ink: #ffffff;
+    --signal: #ffc933;
+    --signal-ink: #06191d;
+    --signal-soft: #3a3110;
     --open: #4ade80;
     --closing: #fbbf24;
     --closed: #64748b;
@@ -101,26 +112,31 @@
     --closing-text: #fbbf24;
     --closed-text: #94a3b8;
     --danger: #fca5a5;
-    --muted: #17223a;
-    --hero-from: #0f2350;
-    --hero-to: #0b3a4a;
-    --elevation-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
-    --elevation-float: 0 12px 36px rgb(0 0 0 / 0.5);
+    --muted: #172826;
+    --hero-from: var(--board);
+    --hero-to: var(--board);
+    --elevation-card: 0 1px 0 rgb(0 0 0 / 0.2);
+    --elevation-float: 0 8px 28px rgb(0 0 0 / 0.55);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a1020;
-  --surface: #111a2e;
-  --surface-2: #16213a;
-  --ink: #e7ecf6;
-  --ink-muted: #9aa6bd;
-  --line: #22304b;
-  --primary: #60a5fa;
-  --primary-strong: #93c5fd;
-  --primary-ink: #0a1020;
-  --primary-soft: #172a4d;
-  --accent-2: #22d3ee;
+  --bg: #0b1517;
+  --surface: #13211f;
+  --surface-2: #172826;
+  --ink: #e6eeec;
+  --ink-muted: #9db0ad;
+  --line: #23383b;
+  --primary: #5bc0e3;
+  --primary-strong: #8ad3ec;
+  --primary-ink: #06191d;
+  --primary-soft: #123540;
+  --accent-2: #5bc0e3;
+  --board: #06191d;
+  --board-ink: #ffffff;
+  --signal: #ffc933;
+  --signal-ink: #06191d;
+  --signal-soft: #3a3110;
   --open: #4ade80;
   --closing: #fbbf24;
   --closed: #64748b;
@@ -130,11 +146,11 @@
   --closing-text: #fbbf24;
   --closed-text: #94a3b8;
   --danger: #fca5a5;
-  --muted: #17223a;
-  --hero-from: #0f2350;
-  --hero-to: #0b3a4a;
-  --elevation-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
-  --elevation-float: 0 12px 36px rgb(0 0 0 / 0.5);
+  --muted: #172826;
+  --hero-from: var(--board);
+  --hero-to: var(--board);
+  --elevation-card: 0 1px 0 rgb(0 0 0 / 0.2);
+  --elevation-float: 0 8px 28px rgb(0 0 0 / 0.55);
 }
 
 @theme inline {
@@ -159,6 +175,11 @@
   --color-ring: var(--ring);
 
   --color-surface: var(--surface);
+  --color-board: var(--board);
+  --color-board-ink: var(--board-ink);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-signal-soft: var(--signal-soft);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
@@ -178,7 +199,7 @@
   --color-type-specialized-center: var(--type-specialized-center);
   --color-type-pharmacy: var(--type-pharmacy);
 
-  --font-sans: var(--font-plex-arabic), var(--font-plex-latin), "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-sans: var(--font-readex), "Readex Pro", "Noto Sans Arabic", Tahoma, sans-serif;
   --font-heading: var(--font-sans);
 
   /* سلم الأحجام: 0.875 / 1 / 1.125 / 1.375 / 1.75 / 2.25 */
@@ -195,13 +216,13 @@
   --text-3xl: 2.25rem;
   --text-3xl--line-height: 1.3;
 
-  /* 10px للأزرار والحقول، 18px للبطاقات واللوحات */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
-  --radius-2xl: 18px;
-  --radius-card: 18px;
+  /* الزوايا حسب الدور: 8px للأزرار والحقول، 12px للبطاقات واللوحات */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-card: 12px;
 
   --color-surface-2: var(--surface-2);
   --color-primary-strong: var(--primary-strong);
@@ -265,15 +286,15 @@
   filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.35));
 }
 .leaflet-container {
-  background: #e9eef5;
+  background: #e4e9e7;
   font-family: inherit;
 }
 :root[data-theme="dark"] .leaflet-container {
-  background: #1a1f2b;
+  background: #121c1e;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .leaflet-container {
-    background: #1a1f2b;
+    background: #121c1e;
   }
 }
 /* تهدئة ألوان بلاطات OSM (عند عدم توفر مزوّد بنمط هادئ) */
@@ -294,7 +315,7 @@
 @layer base {
   /* ===== الإنجليزية: خط لاتيني أولاً ومسافة أسطر أقل ===== */
   html[lang="en"] {
-    font-family: var(--font-plex-latin), var(--font-plex-arabic), system-ui, sans-serif;
+    font-family: var(--font-readex), system-ui, sans-serif;
   }
   html[lang="en"] body {
     line-height: 1.6;
@@ -319,23 +340,18 @@
 
 /* ===== عناصر مشتركة بعمق خفيف ===== */
 @layer components {
-  /* خلفية الرؤوس الترحيبية: تدرج أزرق ← سماوي مع نقش نقاط خفيف */
+  /* لوح الإرشاد: رأس داكن مسطّح، دون تدرج ولا نقوش (CLAUDE.md §4) */
   .hero-surface {
-    background-color: var(--hero-from);
-    background-image:
-      radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.14) 1px, transparent 0),
-      linear-gradient(135deg, var(--hero-from), var(--hero-to));
-    background-size: 22px 22px, 100% 100%;
-    color: #ffffff;
+    background-color: var(--board);
+    color: var(--board-ink);
   }
-  /* بطاقة قابلة للضغط: ترتفع قليلاً عند المرور */
+  /* بطاقة قابلة للضغط: يتغيّر لون حدّها عند المرور فقط، دون رفع */
   .card-lift {
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    transition: border-color 0.15s ease;
   }
   @media (hover: hover) {
     .card-lift:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--elevation-float);
+      border-color: var(--primary);
     }
   }
 }

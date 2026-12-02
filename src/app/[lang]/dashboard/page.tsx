@@ -76,7 +76,7 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
           <Link
             href={facilityPath(facility.slug)}
             target="_blank"
-            className="relative inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 font-bold text-[#1d4ed8] shadow-sm transition-colors hover:bg-white/90"
+            className="relative inline-flex h-11 items-center gap-2 rounded-lg bg-white px-4 font-bold text-board shadow-sm transition-colors hover:bg-white/90"
           >
             <ExternalLink aria-hidden className="size-5" />
             {H.viewPublic}

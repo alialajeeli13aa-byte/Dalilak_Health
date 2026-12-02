@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Building2, LocateFixed, Loader2, Search } from "lucide-react";
+import { Building2, LocateFixed, Loader2, Minus, Plus, Search } from "lucide-react";
+import type { Map as LeafletMap } from "leaflet";
 import type { City, FacilitySummary } from "@/types/domain";
 import { Link } from "@/i18n/link";
 import { useI18n } from "@/i18n/client";
@@ -98,6 +99,8 @@ export function MapExplorer({ cities }: { cities: City[] }) {
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // مرجع الخريطة لأزرار التكبير والتصغير (بديل عن السحب والضمّ بإصبعين)
+  const [map, setMap] = useState<LeafletMap | null>(null);
 
   const requestQuery = useMemo(() => {
     const q = new URLSearchParams({
@@ -229,6 +232,13 @@ export function MapExplorer({ cities }: { cities: City[] }) {
     });
   }
 
+  function zoomBy(delta: 1 | -1) {
+    if (!map) return;
+    const animate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (delta > 0) map.zoomIn(1, { animate });
+    else map.zoomOut(1, { animate });
+  }
+
   const nextRadius = RADIUS_OPTIONS.find((km) => km > radiusKm);
   const countText =
     loadState === "loading"
@@ -243,7 +253,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
     <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
       <span>{t.map.in}</span>
       <Select value={origin.source === "gps" ? "" : citySlug} onValueChange={chooseCity}>
-        <SelectTrigger aria-label={t.map.city} size="sm" className="h-9 min-w-24 border-line bg-surface font-medium text-ink">
+        <SelectTrigger aria-label={t.map.city} size="sm" className="h-11 min-w-24 border-line md:h-9 bg-surface font-medium text-ink">
           <SelectValue placeholder={origin.source === "gps" ? t.common.myLocation : t.map.city} />
         </SelectTrigger>
         <SelectContent className="z-[1100]">
@@ -256,7 +266,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
       </Select>
       <span>{t.map.within}</span>
       <Select value={String(radiusKm)} onValueChange={(v) => setRadiusKm(Number(v))}>
-        <SelectTrigger aria-label={t.map.distance} size="sm" className="h-9 border-line bg-surface font-medium text-ink">
+        <SelectTrigger aria-label={t.map.distance} size="sm" className="h-11 border-line md:h-9 bg-surface font-medium text-ink">
           <SelectValue />
         </SelectTrigger>
         <SelectContent className="z-[1100]">
@@ -285,18 +295,16 @@ export function MapExplorer({ cities }: { cities: City[] }) {
               selectedId={selectedId}
               onSelect={selectFromMap}
               fitKey={loadState === "ready" ? requestKey : null}
+              onReady={setMap}
             />
           ) : (
             <div className="size-full animate-pulse bg-muted" aria-hidden />
           )}
         </MapBoundary>
-        {/* مدخل المنشآت في الهاتف: زر عائم تحت الأقسام حتى يبقى حقل البحث واسعاً */}
-        <FacilityLoginLink className="absolute start-3 top-[136px] z-[500] bg-surface shadow-float md:hidden" />
         {/* مدخل المنشآت (الشاشات الكبيرة): بطاقة عائمة في الجهة المقابلة للوحة */}
         <div className="hero-surface absolute end-5 top-4 z-[500] hidden w-[330px] flex-col gap-3 overflow-hidden rounded-card p-4 shadow-float md:flex">
-          <span aria-hidden className="pointer-events-none absolute -end-10 -top-10 size-32 rounded-full bg-white/10" />
           <div className="relative flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/20">
+            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15">
               <Building2 aria-hidden className="size-5" />
             </span>
             <div className="flex flex-col gap-0.5">
@@ -308,7 +316,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
             <Link
               prefetch={false}
               href="/login"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-white text-sm font-bold text-[#1d4ed8] shadow-sm transition-colors hover:bg-white/90"
+              className="inline-flex h-10 items-center justify-center rounded-lg bg-white text-sm font-bold text-board transition-colors hover:bg-white/90"
             >
               {t.nav.facilityLogin}
             </Link>
@@ -321,24 +329,52 @@ export function MapExplorer({ cities }: { cities: City[] }) {
             </Link>
           </div>
         </div>
-        <Button
-          variant="outline"
-          onClick={locate}
-          disabled={locating}
-          className="absolute end-3 bottom-[calc(var(--sheet-peek)+14px)] z-[500] rounded-full border-line bg-surface shadow-float md:end-5 md:bottom-6"
-        >
-          {locating ? <Loader2 aria-hidden className="animate-spin" /> : <LocateFixed aria-hidden className="text-primary" />}
-          {t.common.myLocation}
-        </Button>
+        {/* أدوات الخريطة في الجهة المقابلة للوحة: التكبير والتصغير ثم «موقعي» */}
+        <div className="absolute end-3 bottom-[calc(var(--sheet-peek)+14px)] z-[500] flex flex-col items-end gap-2 md:end-5 md:bottom-6">
+          {map && (
+            <div
+              role="group"
+              aria-label={t.map.zoomControls}
+              className="flex flex-col overflow-hidden rounded-lg border border-line bg-surface shadow-float"
+            >
+              <button
+                type="button"
+                onClick={() => zoomBy(1)}
+                aria-label={t.map.zoomIn}
+                className="grid size-11 place-items-center text-ink transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+              >
+                <Plus aria-hidden className="size-5" />
+              </button>
+              <span aria-hidden className="h-px bg-line" />
+              <button
+                type="button"
+                onClick={() => zoomBy(-1)}
+                aria-label={t.map.zoomOut}
+                className="grid size-11 place-items-center text-ink transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+              >
+                <Minus aria-hidden className="size-5" />
+              </button>
+            </div>
+          )}
+          <Button
+            variant="outline"
+            onClick={locate}
+            disabled={locating}
+            className="border-board bg-board text-board-ink shadow-float hover:bg-board hover:text-board-ink hover:opacity-90"
+          >
+            {locating ? <Loader2 aria-hidden className="animate-spin" /> : <LocateFixed aria-hidden className="text-signal" />}
+            {t.common.myLocation}
+          </Button>
+        </div>
       </main>
 
       {/* اللوحة: في الشاشات الكبيرة بطاقة عائمة في بداية السطر، وفي الهاتف رأس عائم + لوحة سفلية */}
       <aside className="pointer-events-none absolute inset-x-0 top-0 z-[700] flex flex-col md:inset-y-4 md:start-4 md:end-auto md:w-[440px] md:overflow-hidden md:rounded-card md:border md:border-line md:bg-background md:shadow-float md:pointer-events-auto">
         <header className="pointer-events-none flex min-w-0 flex-col gap-2.5 p-3 md:pointer-events-auto md:gap-3.5 md:border-b md:border-line md:bg-surface md:p-4">
-          {/* هوية المنصة وأدواتها (الشاشات الكبيرة): شريط بتدرج أزرق */}
+          {/* هوية المنصة وأدواتها (الشاشات الكبيرة): لوح الإرشاد */}
           <div className="hero-surface -mx-4 -mt-4 hidden items-center gap-1 px-4 py-3.5 md:flex">
             <Link href="/" className="me-auto flex min-w-0 items-center gap-2.5 rounded-lg">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white">
                 <Logo className="size-7" />
               </span>
               <span className="flex min-w-0 flex-col leading-tight">
@@ -351,8 +387,10 @@ export function MapExplorer({ cities }: { cities: City[] }) {
             <SiteMenu className="text-white hover:bg-white/15 hover:text-white" />
           </div>
 
-          <div className="pointer-events-auto flex items-center gap-1.5 rounded-card border border-line bg-surface shadow-card p-1.5 shadow-float md:rounded-none md:border-0 md:p-0 md:shadow-none">
-            <SiteMenu className="md:hidden" />
+          {/* الهاتف: لوح الإرشاد الداكن يحمل البحث والأقسام. الشاشات الكبيرة: يذوب في اللوحة (md:contents) */}
+          <div className="pointer-events-auto -mx-3 -mt-3 flex flex-col gap-3 bg-board px-3 pt-3 pb-2 text-board-ink md:contents">
+          <div className="flex items-center gap-2">
+            <SiteMenu className="text-board-ink hover:bg-board-ink/10 hover:text-board-ink md:hidden" />
             <form action={href("/search")} role="search" className="relative min-w-0 flex-1">
               <Label htmlFor="map-search" className="sr-only">
                 {t.common.search}
@@ -363,17 +401,21 @@ export function MapExplorer({ cities }: { cities: City[] }) {
                 name="q"
                 type="search"
                 placeholder={t.common.searchPlaceholder}
-                className="h-11 border-transparent bg-muted ps-10 shadow-none focus-visible:bg-surface md:h-12 md:border-line md:bg-muted/60 md:text-base"
+                className="h-11 border-transparent bg-surface ps-10 text-base text-ink shadow-none md:h-12 md:border-line md:bg-muted/60"
                 enterKeyHint="search"
               />
             </form>
             <EmergencyLink compact className="md:hidden" />
           </div>
 
-          {/* الهاتف: شرائح الأقسام */}
+          {/* الهاتف: لوحات الأقسام */}
           <div className="md:hidden">
             <CategoryChips value={types} onToggle={toggleType} openNow={openNow} onOpenNow={() => setOpenNow(!openNow)} />
           </div>
+          </div>
+
+          {/* مدخل المنشآت في الهاتف: تحت الأقسام داخل الرأس، فيتبع ارتفاعه (رسالة خطأ، خط أكبر) */}
+          <FacilityLoginLink className="pointer-events-auto self-start border-line bg-surface text-ink shadow-float md:hidden" />
 
           {/* الشاشات الكبيرة: شبكة الأقسام + مفتوح الآن + الإسعاف */}
           <div className="hidden flex-col gap-3 md:flex">
@@ -385,13 +427,13 @@ export function MapExplorer({ cities }: { cities: City[] }) {
                 onClick={() => setOpenNow(!openNow)}
                 className={cn(
                   "inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-semibold transition-colors",
-                  openNow ? "border-open bg-open text-white" : "border-line bg-surface hover:bg-muted",
+                  openNow ? "border-2 border-ink bg-signal-soft" : "border-line bg-surface hover:border-primary",
                 )}
               >
-                <span aria-hidden className={cn("size-2.5 rounded-full", openNow ? "bg-white" : "bg-open")} />
+                <span aria-hidden className="size-2.5 rounded-[2px] bg-open" />
                 {t.common.openNow}
               </button>
-              <EmergencyLink compact className="h-10 rounded-lg" />
+              <EmergencyLink compact className="h-10" />
             </div>
           </div>
 

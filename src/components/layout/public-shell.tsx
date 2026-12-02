@@ -15,7 +15,7 @@ export async function PublicShell({ children, wide = false }: { children: ReactN
         {children}
       </main>
       {/* تذييل داكن ثابت في المظهرين */}
-      <footer className="mt-12 bg-[#0b1220] text-white">
+      <footer className="mt-12 bg-board text-board-ink">
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-3">
             <Link href="/" className="flex items-center gap-2.5 self-start rounded-lg text-lg font-bold">
