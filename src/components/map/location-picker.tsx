@@ -5,7 +5,7 @@ import L from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, useMap, useMapEvents } from "react-leaflet";
 import type { FacilityType } from "@/lib/strings";
-import { typeSvg } from "@/components/facility/type-shapes";
+import { facilityPinIcon } from "./pins";
 import { BaseTiles } from "./base-tiles";
 import { LIBYA_MAP_OPTIONS } from "./tiles";
 
@@ -33,7 +33,7 @@ const round = (n: number) => Math.round(n * 1e6) / 1e6;
 
 /** اضغط على الخريطة أو اسحب العلامة لتحديد موقع المنشأة */
 export default function LocationPicker({ lat, lng, type, onChange }: Props) {
-  const icon = L.divIcon({ html: typeSvg(type, 40, { selected: true }), className: "dalilak-marker", iconSize: [40, 40], iconAnchor: [20, 20] });
+  const icon = facilityPinIcon(type, 48, true);
   return (
     <div dir="ltr" className="size-full">
       <MapContainer center={[lat, lng]} zoom={15} className="size-full" {...LIBYA_MAP_OPTIONS}>

@@ -22,6 +22,7 @@
   --ink: #0e2a30;
   --ink-muted: #4a6268;
   --line: #ccd6d3;
+  --line-strong: #7a8e93; /* حدود الحقول: تباين 3:1 لأن حد الحقل يحمل معنى، بخلاف حد البطاقة */
   --primary: #0a6c8f; /* الممر */
   --primary-strong: #08516b; /* حالة المرور فوق الأزرار */
   --primary-ink: #ffffff; /* النص فوق --primary */
@@ -93,6 +94,7 @@
     --ink: #e6eeec;
     --ink-muted: #9db0ad;
     --line: #23383b;
+    --line-strong: #5e7774;
     --primary: #5bc0e3;
     --primary-strong: #8ad3ec;
     --primary-ink: #06191d;
@@ -127,6 +129,7 @@
   --ink: #e6eeec;
   --ink-muted: #9db0ad;
   --line: #23383b;
+  --line-strong: #5e7774;
   --primary: #5bc0e3;
   --primary-strong: #8ad3ec;
   --primary-ink: #06191d;
@@ -183,6 +186,7 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-open: var(--open);
   --color-closing: var(--closing);
   --color-closed: var(--closed);
@@ -285,6 +289,13 @@
 }
 
 /* ===== Leaflet ===== */
+/* الشعار فوق اللوح الداكن: لوح أبيض وحرف داكن (components/layout/logo.tsx) */
+.bg-board,
+.hero-surface {
+  --logo-plate: #ffffff;
+  --logo-ink: var(--board);
+}
+
 .dalilak-marker {
   background: transparent;
   border: 0;
@@ -371,5 +382,24 @@
   }
   section {
     break-inside: avoid;
+  }
+}
+
+/* ===== ظهور الصفحة عند التنقّل (components/layout/page-transition.tsx) ===== */
+/* شفافية فقط: لا transform حتى لا تتأثر العناصر الثابتة (position: fixed) داخل الصفحة */
+.page-enter {
+  animation: page-in 220ms ease-out;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
   }
 }

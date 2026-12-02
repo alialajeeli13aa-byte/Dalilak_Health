@@ -3,12 +3,11 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AttributionControl, CircleMarker, MapContainer, Marker, useMap } from "react-leaflet";
+import { AttributionControl, MapContainer, Marker, useMap } from "react-leaflet";
 import type { FacilitySummary } from "@/types/domain";
 import { useI18n } from "@/i18n/client";
 import { pickName } from "@/i18n";
-import type { FacilityType } from "@/lib/strings";
-import { typeSvg } from "@/components/facility/type-shapes";
+import { facilityPinIcon, userLocationIcon } from "./pins";
 import { BaseTiles } from "./base-tiles";
 import { LIBYA_MAP_OPTIONS } from "./tiles";
 
@@ -31,23 +30,6 @@ function MapHandle({ onReady }: { onReady: (map: L.Map) => void }) {
   const map = useMap();
   useEffect(() => onReady(map), [map, onReady]);
   return null;
-}
-
-const iconCache = new Map<string, L.DivIcon>();
-function markerIcon(type: FacilityType, selected: boolean): L.DivIcon {
-  const key = `${type}:${selected}`;
-  let icon = iconCache.get(key);
-  if (!icon) {
-    const size = selected ? 40 : 30;
-    icon = L.divIcon({
-      html: typeSvg(type, size, { selected }),
-      className: "dalilak-marker",
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2],
-    });
-    iconCache.set(key, icon);
-  }
-  return icon;
 }
 
 /** حدود النتائج مع نقطة البداية */
@@ -162,18 +144,20 @@ export default function FacilityMap({
         <FitResults facilities={facilities} origin={center} fitKey={fitKey} initialKey={initial?.key ?? null} />
         <SelectedPanner facility={selected} />
         {userLocation && (
-          <CircleMarker
-            center={[userLocation.lat, userLocation.lng]}
-            radius={8}
-            // «أنت هنا»: أصفر بإطار بلون اللوح (CLAUDE.md §4)
-            pathOptions={{ color: "#0E2A30", weight: 3, fillColor: "#F5B800", fillOpacity: 1 }}
+          // «أنت هنا»: مربع أصفر بإطار بلون اللوح (CLAUDE.md §4)
+          <Marker
+            position={[userLocation.lat, userLocation.lng]}
+            icon={userLocationIcon()}
+            interactive={false}
+            keyboard={false}
+            zIndexOffset={500}
           />
         )}
         {facilities.map((f) => (
           <Marker
             key={f.id}
             position={[f.lat, f.lng]}
-            icon={markerIcon(f.type, f.id === selectedId)}
+            icon={facilityPinIcon(f.type, f.id === selectedId ? 48 : 38, f.id === selectedId)}
             title={pickName(locale, f.name, f.nameEn)}
             alt={pickName(locale, f.name, f.nameEn)}
             keyboard

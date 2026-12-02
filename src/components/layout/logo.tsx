@@ -1,13 +1,30 @@
+import { MARK_HERE, MARK_LETTER, MARK_PLATE } from "./brand-mark";
+
 /**
- * الشعار: لوح إرشاد داكن عليه دبوس أصفر بعلامة زائد — «أنت هنا» (CLAUDE.md §4).
- * فوق خلفية بلون اللوح يذوب المربع ويبقى الدبوس وحده.
+ * الشعار: لوح إرشاد مدبّب يشير إلى الأسفل (هو نفسه دبوس الخريطة)، فيه حرف الدال
+ * ومربع «أنت هنا» الأصفر (CLAUDE.md §4).
+ * فوق اللوح الداكن (`bg-board` و `.hero-surface`) يصير اللوح أبيض والحرف داكناً عبر
+ * `--logo-plate` و `--logo-ink` في globals.css.
  */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={className}>
-      <rect width="32" height="32" rx="7" fill="var(--board)" />
-      <path d="M16 4.5c-4.4 0-7.7 3.4-7.7 7.7 0 5.6 7.7 13.3 7.7 13.3s7.7-7.7 7.7-13.3c0-4.3-3.3-7.7-7.7-7.7Z" fill="var(--signal)" />
-      <path d="M14.8 8.6h2.4v2.5h2.5v2.4h-2.5V16h-2.4v-2.5h-2.5v-2.4h2.5Z" fill="var(--board)" />
+    <svg viewBox="0 0 96 96" aria-hidden className={className}>
+      <path
+        d={MARK_PLATE}
+        fill="var(--logo-plate, var(--board))"
+        stroke="var(--logo-plate, var(--board))"
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <path d={MARK_LETTER} fill="var(--logo-ink, #FFFFFF)" />
+      <rect
+        x={MARK_HERE.x}
+        y={MARK_HERE.y}
+        width={MARK_HERE.size}
+        height={MARK_HERE.size}
+        rx={MARK_HERE.radius}
+        fill="var(--signal)"
+      />
     </svg>
   );
 }

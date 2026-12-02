@@ -37,14 +37,16 @@ const GLYPHS: Record<FacilityType, string> = {
   pharmacy: '<path d="M14.6 10.5h2.8v4.1h4.1v2.8h-4.1v4.1h-2.8v-4.1h-4.1v-2.8h4.1Z"/>',
 };
 
-/** SVG كامل كنص — للعلامات على الخريطة (L.divIcon) */
-export function typeSvg(type: FacilityType, size: number, opts: { selected?: boolean } = {}): string {
-  const color = TYPE_COLORS[type];
-  // المختارة بإطار أصفر (المعنى نفسه في كل الواجهة: «هنا»)، والباقي بإطار أبيض
-  const stroke = opts.selected ? "#F5B800" : "#FFFFFF";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32" aria-hidden="true"><g fill="${color}" stroke="${stroke}" stroke-width="${opts.selected ? 3 : 2}">${OUTLINES[type]}</g><g fill="#FFFFFF">${GLYPHS[type]}</g></svg>`;
-}
-
 export function typeShapeMarkup(type: FacilityType): string {
   return `<g fill="${TYPE_COLORS[type]}">${OUTLINES[type]}</g><g fill="#FFFFFF">${GLYPHS[type]}</g>`;
+}
+
+// دبوس الخريطة = علامة الشعار نفسها (لوح الإرشاد المدبّب)، وفيه أيقونة القسم بلونها وشكلها.
+// viewBox 0 0 96 96، والطرف (نقطة الموقع) عند (48، 92).
+const PIN_PLATE = "M14 4H82Q92 4 92 14V58L48 92 4 58V14Q4 4 14 4Z";
+
+/** SVG كامل كنص للدبوس (L.divIcon). المختار بإطار أصفر: المعنى نفسه في كل الواجهة («هنا») */
+export function pinSvg(type: FacilityType, size: number, opts: { selected?: boolean } = {}): string {
+  const ring = opts.selected ? "#F5B800" : "#FFFFFF";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 96 96" aria-hidden="true"><path d="${PIN_PLATE}" fill="#0E2A30" stroke="${ring}" stroke-width="${opts.selected ? 8 : 5}" stroke-linejoin="round"/><g transform="translate(28 12) scale(1.25)">${typeShapeMarkup(type)}</g></svg>`;
 }
