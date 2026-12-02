@@ -299,7 +299,7 @@
   --ink: #ffffff;
   --ink-muted: rgb(230 238 236 / 0.8);
   --board-raised: color-mix(in srgb, var(--board) 82%, #ffffff); /* بطاقات مصمتة فوق اللوح */
-  --board-pattern: color-mix(in srgb, var(--board) 93%, #ffffff); /* النقش: أخفت من البطاقات حتى لا يلتصق بها */
+  --board-pattern: color-mix(in srgb, var(--board) 85%, #ffffff); /* النقش: أخفت من البطاقات حتى لا يلتصق بها */
   --line-strong: rgb(255 255 255 / 0.45);
   --primary: #ffffff;
   --primary-strong: #dfe8e6;
@@ -314,11 +314,11 @@
   color-scheme: dark;
 }
 
-/* نقش دبابيس الشعار (خلفية صفحة الدخول): دبوس «سهم اللافتة» مكرر في صفوف متبادلة،
-   بلون مصمت أفتح قليلاً من اللوح. القناع يرسم الشكل واللون من الرمز، فيتبع الوضع الداكن */
+/* نقش دبابيس الشعار (خلفية صفحة الدخول): حدود دبوس «سهم اللافتة» فقط، مكررة في صفوف متبادلة،
+   بخط مصمت أفتح من اللوح. القناع يرسم الشكل واللون من الرمز، فيتبع الوضع الداكن */
 .pin-pattern {
   background-color: var(--board-pattern);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg transform='translate%286 6%29 scale%28.25%29'%3E%3Cpath d='M14 4H82Q92 4 92 14V58L48 92 4 58V14Q4 4 14 4Z'/%3E%3C/g%3E%3Cg transform='translate%2842 42%29 scale%28.25%29'%3E%3Cpath d='M14 4H82Q92 4 92 14V58L48 92 4 58V14Q4 4 14 4Z'/%3E%3C/g%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg transform='translate%286 6%29 scale%28.25%29'%3E%3Cpath d='M14 4H82Q92 4 92 14V58L48 92 4 58V14Q4 4 14 4Z' fill='none' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3C/g%3E%3Cg transform='translate%2842 42%29 scale%28.25%29'%3E%3Cpath d='M14 4H82Q92 4 92 14V58L48 92 4 58V14Q4 4 14 4Z' fill='none' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E");
   mask-size: 72px 72px;
   mask-repeat: repeat;
 }
