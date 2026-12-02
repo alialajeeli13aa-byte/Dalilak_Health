@@ -33,7 +33,10 @@ export function VisitsBoard({ visits }: { visits: PublicVisit[] }) {
   return (
     <div className="flex flex-col gap-4">
       {cities.length > 1 && <CityChips cities={cities} value={city} onChange={setCity} allLabel={t.visitingPage.allCities} />}
-      <VisitsList visits={shown} />
+      {/* المفتاح بالمدينة: تلاشٍ قصير عند تغييرها */}
+      <div key={city ?? "all"} className="animate-in fade-in-0 duration-200">
+        <VisitsList visits={shown} />
+      </div>
     </div>
   );
 }

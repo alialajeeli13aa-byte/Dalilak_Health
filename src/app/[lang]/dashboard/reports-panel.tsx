@@ -45,7 +45,7 @@ export function ReportsPanel({ reports }: { reports: Report[] }) {
       <p className="text-sm text-ink">{R.hint}</p>
       <ul className="flex flex-col gap-2">
         {reports.map((r) => (
-          <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-lg bg-surface p-3">
+          <li key={r.id} className="flex flex-col gap-3 rounded-lg bg-surface p-3 sm:flex-row sm:items-center">
             <div className="flex min-w-0 flex-1 flex-col">
               <span className="font-semibold">{t.report.kinds[r.kind]}</span>
               {r.note && (
@@ -55,7 +55,7 @@ export function ReportsPanel({ reports }: { reports: Report[] }) {
               )}
               {now && <span className="text-xs text-ink-muted">{timeAgo(t, locale, r.createdAt, now)}</span>}
             </div>
-            <Button size="sm" variant="outline" onClick={() => resolve(r.id)} disabled={pending}>
+            <Button size="sm" variant="outline" className="h-11 self-start sm:h-9 sm:self-auto" onClick={() => resolve(r.id)} disabled={pending}>
               <CheckCircle2 aria-hidden />
               {R.resolve}
             </Button>

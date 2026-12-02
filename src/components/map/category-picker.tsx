@@ -41,7 +41,7 @@ export function CategoryGrid({ value, onToggle }: Props) {
               disabled={soon}
               onClick={() => onToggle(type)}
               className={cn(
-                "relative flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-lg border bg-surface px-1.5 py-2 text-center transition-colors disabled:opacity-50",
+                "relative flex min-h-[76px] flex-col items-center justify-center gap-1.5 rounded-lg border bg-surface px-1.5 py-2 text-center transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97] disabled:opacity-50 disabled:active:scale-100",
                 active ? "border-2 border-ink bg-signal-soft" : "border-line hover:border-primary",
               )}
             >
@@ -72,10 +72,15 @@ export function CategoryChips({
 }: Props & { openNow: boolean; onOpenNow: () => void }) {
   const { t } = useI18n();
   const plate =
-    "flex min-w-[62px] max-w-[80px] shrink-0 flex-col items-center gap-1 text-center text-[0.8125rem] leading-tight disabled:opacity-50";
-  const label = (active: boolean) => (active ? "font-bold text-signal" : "font-medium text-board-ink/85");
+    "group/plate flex min-w-[62px] max-w-[80px] shrink-0 flex-col items-center gap-1 text-center text-[0.8125rem] leading-tight disabled:opacity-50";
+  const label = (active: boolean) =>
+    cn("transition-colors duration-150", active ? "font-bold text-signal" : "font-medium text-board-ink/85");
   const tile = (active: boolean) =>
-    cn("grid size-11 place-items-center rounded-lg", active && "ring-2 ring-signal ring-offset-2 ring-offset-board");
+    // انضغاط خفيف عند اللمس، والحلقة الصفراء تظهر بانتقال قصير
+    cn(
+      "grid size-11 place-items-center rounded-lg transition-[transform,box-shadow] duration-150 group-active/plate:scale-95 group-disabled/plate:scale-100",
+      active && "ring-2 ring-signal ring-offset-2 ring-offset-board",
+    );
   return (
     // تلاشٍ عند حافة النهاية يوحي بوجود أقسام أخرى، ومسافة في آخر الشريط حتى لا يبقى آخر قسم باهتاً
     <div

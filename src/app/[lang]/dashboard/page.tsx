@@ -3,13 +3,13 @@ import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { fmt, pickName, plural } from "@/i18n";
 import { Panel } from "@/components/dashboard/form-parts";
-import { TypeIcon } from "@/components/facility/type-icon";
 import { getDashboardContext } from "@/lib/dashboard";
 import { facilityRequests, LICENSE_WARNING_DAYS, licenseStatus } from "@/lib/data/queries";
 import { getStore } from "@/lib/data/store";
 import { formatDate } from "@/lib/arabic";
 import { facilityPath } from "@/lib/links";
 import { daysUntil, EXPIRY_WARNING_DAYS } from "@/lib/plans";
+import { cn } from "@/lib/utils";
 import { FacilitySwitcher } from "./facility-switcher";
 import { ConfirmDataButton, ReportsPanel } from "./reports-panel";
 
@@ -63,8 +63,7 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
   return (
     <div className="flex flex-col gap-6">
       {/* رأس ترحيبي بتدرج الهوية */}
-      <header className="hero-surface relative flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-card p-5 shadow-card md:p-7">
-        <TypeIcon type={facility.type} className="pointer-events-none absolute -end-6 -bottom-10 size-44 -rotate-12 opacity-20 brightness-0 invert" />
+      <header className="hero-surface relative flex flex-wrap items-end justify-between gap-4 overflow-hidden rounded-card p-5 md:p-7">
         <div className="relative flex flex-col gap-2">
           <p className="flex flex-wrap items-center gap-2 text-sm">
             <span className="rounded-md bg-white/20 px-2.5 py-0.5 font-semibold">{t.types[facility.type]}</span>
@@ -209,7 +208,9 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
         </ul>
       </Panel>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      {/* «أكمل بيانات منشأتك» تظهر فقط ما دام هناك شيء ناقص؛ بعد الاكتمال كانت قائمة مشطوبة بلا فائدة */}
+      <div className={cn("grid gap-6", doneCount < checklist.length && "lg:grid-cols-2")}>
+        {doneCount < checklist.length && (
         <Panel title={H.checklistTitle}>
           <div className="flex items-center gap-3">
             <div className="h-2 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden>
@@ -235,6 +236,7 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
             ))}
           </ul>
         </Panel>
+        )}
 
         <Panel title={H.upToDateTitle}>
           <p className="text-ink-muted">{H.upToDateBody}</p>

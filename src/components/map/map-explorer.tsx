@@ -120,6 +120,9 @@ export function MapExplorer({ cities }: { cities: City[] }) {
   >(null);
   const loadState: LoadState = result?.key === requestKey ? result.state : "loading";
   const facilities = result?.key === requestKey && result.state === "ready" ? result.facilities : [];
+  // أثناء تحميل فلتر جديد تبقى النتائج السابقة ظاهرة (باهتة) بدل أن تختفي وتعود — أنعم للعين وللخريطة
+  const previous = loadState === "loading" && result?.state === "ready" && result.facilities.length > 0 ? result.facilities : null;
+  const shown = loadState === "ready" ? facilities : (previous ?? []);
   // الخريطة تُبنى بعد أول نتيجة حتى تبدأ مكبّرة عليها (تبقى بعدها ثابتة)
   const [mapReady, setMapReady] = useState(false);
 
@@ -288,7 +291,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
         <MapBoundary>
           {mapReady ? (
             <FacilityMap
-              facilities={facilities}
+              facilities={shown}
               center={origin}
               zoom={zoom}
               userLocation={origin.source === "gps" ? origin : null}
@@ -424,7 +427,7 @@ export function MapExplorer({ cities }: { cities: City[] }) {
                 aria-pressed={openNow}
                 onClick={() => setOpenNow(!openNow)}
                 className={cn(
-                  "inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-semibold transition-colors",
+                  "inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-semibold transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]",
                   openNow ? "border-2 border-ink bg-signal-soft" : "border-line bg-surface hover:border-primary",
                 )}
               >
@@ -444,8 +447,9 @@ export function MapExplorer({ cities }: { cities: City[] }) {
 
         {/* القائمة: لوحة سفلية في الهاتف، وتكملة البطاقة العائمة في الشاشات الكبيرة */}
         <BottomSheet snap={snap} onSnapChange={setSnap} title={countText} toolbar={listOptions}>
-          <div ref={listRef} className="flex flex-col gap-3 p-4 pt-1">
-            {loadState === "loading" && Array.from({ length: 4 }, (_, i) => <FacilityCardSkeleton key={i} />)}
+          <div ref={listRef} className="flex flex-col gap-3 p-4 pt-1" aria-busy={loadState === "loading"}>
+            {/* هياكل التحميل فقط في أول تحميل؛ بعده تبقى النتائج السابقة باهتة حتى تصل الجديدة */}
+            {loadState === "loading" && !previous && Array.from({ length: 4 }, (_, i) => <FacilityCardSkeleton key={i} />)}
 
             {loadState === "error" && (
               <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface shadow-card p-4">
@@ -474,10 +478,20 @@ export function MapExplorer({ cities }: { cities: City[] }) {
               </div>
             )}
 
-            {loadState === "ready" &&
-              facilities.map((f) => (
-                <FacilityCard key={f.id} facility={f} selected={f.id === selectedId} onSelect={() => setSelectedId(f.id)} />
-              ))}
+            {shown.length > 0 && (
+              // المفتاح يتغيّر مع كل نتيجة جديدة فيعاد التلاشي القصير؛ «تقليل الحركة» يلغيه (globals.css)
+              <div
+                key={loadState === "ready" ? requestKey : "previous"}
+                className={cn(
+                  "flex flex-col gap-3 transition-opacity duration-200",
+                  loadState === "loading" ? "pointer-events-none opacity-55" : "animate-in fade-in-0 duration-200",
+                )}
+              >
+                {shown.map((f) => (
+                  <FacilityCard key={f.id} facility={f} selected={f.id === selectedId} onSelect={() => setSelectedId(f.id)} />
+                ))}
+              </div>
+            )}
           </div>
         </BottomSheet>
       </aside>

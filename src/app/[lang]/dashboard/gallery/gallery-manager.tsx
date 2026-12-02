@@ -52,7 +52,8 @@ export function GalleryManager({ photos, max }: { photos: { id: string; url: str
     });
   }
 
-  function remove(id: string) {
+  function remove(id: string, n: number) {
+    if (!window.confirm(fmt(G.confirmDelete, { n }))) return;
     startTransition(async () => {
       const r = await deletePhotoAction(id);
       setStatus(r.ok ? { ok: true, message: G.deleted } : { ok: false, message: r.error });
@@ -87,7 +88,7 @@ export function GalleryManager({ photos, max }: { photos: { id: string; url: str
                 variant="outline"
                 size="icon"
                 className="absolute end-2 top-2 bg-surface/90"
-                onClick={() => remove(p.id)}
+                onClick={() => remove(p.id, i + 1)}
                 disabled={pending}
                 aria-label={fmt(G.deleteAria, { n: i + 1 })}
               >

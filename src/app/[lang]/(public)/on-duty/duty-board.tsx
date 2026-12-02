@@ -55,7 +55,8 @@ export function DutyBoard({ cities }: { cities: CityGroup[] }) {
           ))}
         </div>
       ) : (
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
+        // المفتاح بالمدينة: عند تغييرها تظهر القائمة الجديدة بتلاشٍ قصير بدل التبدّل المفاجئ
+        <ul key={city.slug} className="grid animate-in fade-in-0 grid-cols-[minmax(0,1fr)] gap-3 duration-200 md:grid-cols-2">
           {[...city.pharmacies]
             .sort((a, b) => rank(a, now.getTime()) - rank(b, now.getTime()))
             .map((p) => {

@@ -66,8 +66,41 @@ export default async function SubscriptionPage() {
       </section>
 
       <Panel title={S.compare}>
-        <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-          <table className="w-full min-w-[520px] border-collapse text-sm">
+        {/* الهاتف: بطاقة لكل باقة تحت بعضها (الجدول كان يُقصّ من الجانب). الباقة الحالية = «أنت هنا» */}
+        <ul className="flex flex-col gap-3 md:hidden">
+          {plans.map((p) => {
+            const current = p.id === plan.id;
+            return (
+              <li key={p.id} className={cn("rounded-lg border p-4", current ? "border-2 border-ink bg-signal-soft" : "border-line")}>
+                <p className="flex flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="text-lg font-bold">{pickName(locale, p.name, p.nameEn)}</span>
+                  <span className="text-sm text-ink-muted">{p.priceLyd === 0 ? S.free : fmt(S.perMonth, { n: p.priceLyd })}</span>
+                </p>
+                {current && <p className="text-sm font-bold">{S.current}</p>}
+                <ul className="mt-3 flex flex-col gap-2 text-sm">
+                  {ROWS.map((row) => {
+                    const v = row.has(p.features);
+                    return (
+                      <li key={row.key} className={cn("flex items-start gap-2", v === false && "text-ink-muted")}>
+                        {v === false ? (
+                          <Minus aria-label={S.unavailable} className="mt-0.5 size-4 shrink-0" />
+                        ) : (
+                          <Check aria-label={S.available} className="mt-0.5 size-4 shrink-0 text-open" />
+                        )}
+                        <span>
+                          {S.rows[row.key]}
+                          {typeof v === "number" && ` (${fmt(S.upTo, { n: v })})`}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="hidden md:block">
+          <table className="w-full border-collapse text-sm">
             <caption className="sr-only">{S.compare}</caption>
             <thead>
               <tr className="border-b border-line">
@@ -75,7 +108,7 @@ export default async function SubscriptionPage() {
                   {S.feature}
                 </th>
                 {plans.map((p) => (
-                  <th key={p.id} scope="col" className={cn("px-2 py-3 text-center", p.id === plan.id && "rounded-t-lg bg-primary-soft")}>
+                  <th key={p.id} scope="col" className={cn("px-2 py-3 text-center", p.id === plan.id && "rounded-t-lg bg-signal-soft")}>
                     <span className="block text-base font-semibold">{pickName(locale, p.name, p.nameEn)}</span>
                     <span className="block font-normal text-ink-muted">{p.priceLyd === 0 ? S.free : fmt(S.perMonth, { n: p.priceLyd })}</span>
                   </th>
@@ -91,7 +124,7 @@ export default async function SubscriptionPage() {
                   {plans.map((p) => {
                     const v = row.has(p.features);
                     return (
-                      <td key={p.id} className={cn("px-2 py-3 text-center", p.id === plan.id && "bg-primary-soft")}>
+                      <td key={p.id} className={cn("px-2 py-3 text-center", p.id === plan.id && "bg-signal-soft")}>
                         {v === false ? (
                           <Minus aria-label={S.unavailable} className="mx-auto size-4 text-ink-muted" />
                         ) : typeof v === "number" ? (

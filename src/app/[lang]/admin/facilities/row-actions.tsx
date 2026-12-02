@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Copy, KeyRound, MoreVertical } from "lucide-react";
+import { Check, Copy, KeyRound, MoreVertical, PauseCircle } from "lucide-react";
 import type { ActionResult, FacilityStatus } from "@/types/domain";
 import { Link } from "@/i18n/link";
 import { useI18n } from "@/i18n/client";
@@ -72,11 +72,6 @@ export function FacilityRowActions({ facility }: { facility: Row }) {
             {facility.status === "pending" ? F.approve : F.reactivate}
           </Button>
         )}
-        {facility.status === "active" && (
-          <Button size="sm" variant="outline" disabled={pending} onClick={() => run(() => setStatusAction(facility.id, "suspended"))}>
-            {F.suspend}
-          </Button>
-        )}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button size="icon-sm" variant="ghost" aria-label={F.more} disabled={pending}>
@@ -103,6 +98,21 @@ export function FacilityRowActions({ facility }: { facility: Row }) {
             <DropdownMenuItem onSelect={resetPassword}>
               <KeyRound aria-hidden /> {F.resetPassword}
             </DropdownMenuItem>
+            {facility.status === "active" && (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  variant="destructive"
+                  onSelect={() => {
+                    if (window.confirm(fmt(F.suspendConfirm, { name: facility.name }))) {
+                      run(() => setStatusAction(facility.id, "suspended"));
+                    }
+                  }}
+                >
+                  <PauseCircle aria-hidden /> {F.suspend}
+                </DropdownMenuItem>
+              </>
+            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

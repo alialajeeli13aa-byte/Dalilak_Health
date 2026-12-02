@@ -116,11 +116,19 @@ export function DoctorsManager({ doctors, specialties, canAdd }: { doctors: Doct
                   {specialtyName(d.specialtyId)}
                   {d.title ? ` · ${d.title}` : ""}
                 </p>
-                <p className="text-sm">
-                  {d.schedules.length === 0
-                    ? D.noSchedule
-                    : d.schedules.map((s) => `${t.days[s.day]} ${formatTimeRange(s.startsAt, s.endsAt, locale)}`).join(sep)}
-                </p>
+                {/* كل يوم في سطر، والوقت لا ينكسر في منتصفه (كان سطراً واحداً تفصله فواصل) */}
+                {d.schedules.length === 0 ? (
+                  <p className="text-sm text-ink-muted">{D.noSchedule}</p>
+                ) : (
+                  <ul className="flex flex-col text-sm">
+                    {d.schedules.map((s, i) => (
+                      <li key={i} className="flex flex-wrap gap-x-2">
+                        <span className="min-w-[4.5rem] font-semibold">{t.days[s.day]}</span>
+                        <span className="whitespace-nowrap tabular-nums">{formatTimeRange(s.startsAt, s.endsAt, locale)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {d.otherPlaces.length > 0 && <p className="text-sm text-primary">{fmt(D.alsoAt, { list: d.otherPlaces.join(sep) })}</p>}
                 <Link
                   href={`/d/${d.slug}`}

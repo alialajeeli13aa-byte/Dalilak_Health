@@ -70,7 +70,15 @@ export function DashboardNav({
   const isActive = (href: string) => (href === items[0]?.href ? path === href : path === href || path.startsWith(`${href}/`));
 
   return (
-    <nav ref={navRef} aria-label={label} className={cn(horizontal && "-mx-4 overflow-x-auto px-4 [scrollbar-width:none]")}>
+    <nav
+      ref={navRef}
+      aria-label={label}
+      // الهاتف: تلاشٍ عند حافة النهاية يوحي بوجود أقسام أخرى (كان الشريط مقصوصاً دون إشارة)
+      className={cn(
+        horizontal &&
+          "-mx-4 overflow-x-auto ps-4 pe-12 [scrollbar-width:none] ltr:[mask-image:linear-gradient(to_right,#000_85%,transparent)] rtl:[mask-image:linear-gradient(to_left,#000_85%,transparent)]",
+      )}
+    >
       <ul className={cn("flex gap-1", !horizontal && "flex-col")}>
         {items.map(({ href, label: text, icon }) => {
           const active = isActive(href);
@@ -82,9 +90,10 @@ export function DashboardNav({
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-2.5 rounded-lg whitespace-nowrap transition-colors",
-                  horizontal ? "h-10 px-3 text-sm" : "h-11 px-3 text-[0.9375rem]",
+                  horizontal ? "h-11 px-3 text-sm" : "h-11 px-3 text-[0.9375rem]",
+                  // القسم الحالي = «أنت هنا»: لوح داكن بأيقونة صفراء، كما في رأس الموقع
                   active
-                    ? "bg-primary font-semibold text-primary-foreground shadow-[0_6px_16px_-8px_var(--primary)]"
+                    ? "bg-board font-bold text-board-ink [&_svg]:text-signal"
                     : "text-ink-muted hover:bg-muted hover:text-ink",
                 )}
               >

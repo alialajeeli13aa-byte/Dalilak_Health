@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BadgeCheck, Star } from "lucide-react";
 import type { FacilityStatus } from "@/types/domain";
 import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
@@ -72,7 +73,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                 aria-current={licenseFilter ? "page" : undefined}
                 className={cn(
                   "inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-medium",
-                  licenseFilter ? "border-primary bg-primary text-primary-foreground" : "border-line bg-surface hover:bg-muted",
+                  licenseFilter ? "border-2 border-ink bg-signal-soft font-bold" : "border-line bg-surface hover:border-primary",
                 )}
               >
                 {t.license.pendingTab}
@@ -88,7 +89,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                   aria-current={status === tab ? "page" : undefined}
                   className={cn(
                     "inline-flex h-10 items-center rounded-lg border px-4 text-sm font-medium",
-                    status === tab ? "border-primary bg-primary text-primary-foreground" : "border-line bg-surface hover:bg-muted",
+                    status === tab ? "border-2 border-ink bg-signal-soft font-bold" : "border-line bg-surface hover:border-primary",
                   )}
                 >
                   {tab === "all" ? F.all : F.statuses[tab]}
@@ -111,7 +112,7 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
       ) : (
         <ul className="flex flex-col gap-3">
           {rows.map((r) => (
-            <li key={r.id} className="flex flex-col gap-3 rounded-card border border-line bg-surface shadow-card p-4 lg:flex-row lg:items-center">
+            <li key={r.id} className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 lg:flex-row lg:items-center">
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <TypeBadgeIcon type={r.type} />
                 <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -119,23 +120,24 @@ export default async function AdminFacilities(props: PageProps<"/[lang]/admin/fa
                   <p className="text-sm text-ink-muted">
                     {t.types[r.type]} · {r.city} · {fmt(F.plan, { plan: pickName(locale, r.plan.name, r.plan.nameEn) })}
                   </p>
-                  <p className="flex flex-wrap gap-2 text-xs font-medium">
-                    <span
-                      className={cn(
-                        "rounded px-2 py-0.5",
-                        r.status === "active" && "bg-open/15 text-open-text",
-                        r.status === "pending" && "bg-closing/15 text-closing-text",
-                        r.status === "suspended" && "bg-destructive/10 text-destructive",
-                      )}
-                    >
+                  {/* سطر حالة واحد: الحالة، ثم «مرخّصة» أو مشكلة الترخيص (لا الاثنين)، ثم الظهور الأول */}
+                  <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <StatusPill tone={r.status === "active" ? "ok" : r.status === "pending" ? "warn" : "danger"}>
                       {F.statuses[r.status]}
-                    </span>
-                    <StatusPill tone={LICENSE_TONE[r.license.state]}>
-                      {t.dashboard.nav.license}: {t.license.statuses[r.license.state]}
                     </StatusPill>
-                    {r.license.valid && <StatusPill tone="info">{t.common.verified}</StatusPill>}
+                    {r.license.valid ? (
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-primary">
+                        <BadgeCheck aria-hidden className="size-3.5" />
+                        {t.common.verified}
+                      </span>
+                    ) : (
+                      <StatusPill tone={LICENSE_TONE[r.license.state]}>
+                        {t.dashboard.nav.license}: {t.license.statuses[r.license.state]}
+                      </StatusPill>
+                    )}
                     {r.isFeatured && (
-                      <span className="rounded bg-primary-soft px-2 py-0.5 text-primary">
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-muted">
+                        <Star aria-hidden className="size-3.5" />
                         {F.featured}
                         {!r.plan.features.featured && F.featuredInactive}
                       </span>

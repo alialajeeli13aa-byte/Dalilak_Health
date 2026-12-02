@@ -30,7 +30,10 @@ export function SubscriptionRequestForm({ plans, payment }: { plans: PlanOption[
   const { t, locale } = useI18n();
   const R = t.requests;
   const router = useRouter();
-  const initialPlan = plans.find((p) => !p.current) ?? plans[0];
+  // الاختيار المبدئي: الباقة التي فوق الحالية (ترقية)، أو الحالية نفسها إن كانت الأعلى (تجديد).
+  // كان يختار أول باقة غير الحالية، فيقترح «الأساسية» على من باقته «المميزة» — أي تخفيضاً دون قصد.
+  const currentIndex = plans.findIndex((p) => p.current);
+  const initialPlan = currentIndex === -1 ? plans[0] : (plans[currentIndex + 1] ?? plans[currentIndex]);
   const form = useForm<SubscriptionRequestInput, unknown, Output>({
     resolver: zodResolver(subscriptionRequestSchema),
     defaultValues: { planId: initialPlan?.id ?? "", months: 12, receipt: "", paymentRef: "", note: "" },

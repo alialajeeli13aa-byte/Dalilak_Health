@@ -18,7 +18,7 @@ export function CityChips({
   const { t } = useI18n();
   const chip = (active: boolean) =>
     cn(
-      "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border px-4 text-sm whitespace-nowrap transition-colors",
+      "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-lg border px-4 text-sm whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]",
       active ? "border-2 border-ink bg-signal-soft font-bold" : "border-line bg-surface font-medium hover:border-primary",
     );
   return (

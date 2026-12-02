@@ -3,18 +3,27 @@ import { cn } from "@/lib/utils";
 
 export type PillTone = "ok" | "warn" | "danger" | "muted" | "info";
 
-const TONES: Record<PillTone, string> = {
-  ok: "bg-open/15 text-open-text",
-  warn: "bg-closing/15 text-closing-text",
-  danger: "bg-destructive/10 text-destructive",
-  muted: "bg-muted text-closed-text",
-  info: "bg-primary-soft text-primary",
+const TEXT: Record<PillTone, string> = {
+  ok: "text-open-text",
+  warn: "text-closing-text",
+  danger: "text-danger",
+  muted: "text-closed-text",
+  info: "text-primary",
 };
 
-/** شارة حالة صغيرة (الترخيص، الطلبات، الاشتراكات) */
+const DOT: Record<PillTone, string> = {
+  ok: "bg-open",
+  warn: "bg-closing",
+  danger: "bg-danger",
+  muted: "bg-closed",
+  info: "bg-primary",
+};
+
+/** حالة صغيرة (الترخيص، الطلبات، الاشتراكات): إشارة مربعة بجانب نص عريض، مثل الحالة الحية */
 export function StatusPill({ tone, children, className }: { tone: PillTone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-xs font-semibold", TONES[tone], className)}>
+    <span className={cn("inline-flex w-fit items-center gap-1.5 text-xs font-bold", TEXT[tone], className)}>
+      <span aria-hidden className={cn("size-2 shrink-0 rounded-[2px]", DOT[tone])} />
       {children}
     </span>
   );

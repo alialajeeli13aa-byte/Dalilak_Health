@@ -80,6 +80,8 @@ export function DutiesManager({
   }
 
   function remove(id: string) {
+    // مثل حذف الأطباء والزيارات: تأكيد قبل الحذف لأنه لا يمكن التراجع
+    if (!window.confirm(D.confirmDelete)) return;
     startTransition(async () => {
       try {
         const r = await deleteDutyAction(id);

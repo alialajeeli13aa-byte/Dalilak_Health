@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Eye, Navigation, Phone } from "lucide-react";
+import { ChevronDown, Eye, Navigation, Phone } from "lucide-react";
 import type { EventKind } from "@/types/domain";
 import { getI18n } from "@/i18n/server";
 import { fmt, getDictionary, localeFrom, pickName } from "@/i18n";
@@ -91,6 +91,12 @@ export default async function StatsPage() {
             </div>
           ))}
         </div>
+        {/* الجدول يكرّر الرسم بالأرقام: مطويّ افتراضياً حتى لا يطيل الصفحة في الهاتف (14 سطراً) */}
+        <details className="group">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+            <ChevronDown aria-hidden className="size-4 transition-transform group-open:rotate-180" />
+            {S.showTable}
+          </summary>
         <div className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
           <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>
@@ -119,6 +125,7 @@ export default async function StatsPage() {
             </tbody>
           </table>
         </div>
+        </details>
       </Panel>
     </div>
   );

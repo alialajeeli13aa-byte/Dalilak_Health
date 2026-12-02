@@ -33,7 +33,7 @@ export function LicenseReview({
       trigger={
         <Button size="sm" variant={state === "pending" ? "default" : "outline"}>
           <ShieldCheck aria-hidden />
-          {L.review}
+          {state === "pending" ? L.review : L.view}
         </Button>
       }
       title={fmt(L.reviewTitle, { name: facilityName })}
