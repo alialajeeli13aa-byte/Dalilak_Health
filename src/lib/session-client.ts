@@ -4,28 +4,34 @@ import { useEffect, useState } from "react";
 
 export type SessionUser = { name: string; admin: boolean };
 
-// طلب واحد مشترك لكل الصفحة (الرأس فيه نسختان من الزر: هاتف وديسكتوب)
-let pending: Promise<SessionUser | null> | null = null;
+// طلب واحد مشترك لنفس الجلسة (الرأس فيه نسختان من الزر: هاتف وديسكتوب).
+// مربوط بقيمة كوكي الجلسة: خروج أو دخول بحساب آخر = طلب جديد، فلا يبقى اسم الحساب السابق.
+let cached: { key: string; promise: Promise<SessionUser | null> } | null = null;
 
-/** هل في المتصفح كوكي جلسة؟ (Supabase: sb-…-auth-token، والوضع المحلي: dalilak_signed_in). الزائر العادي لا يرسل أي طلب */
-function hasSessionCookie(): boolean {
-  return /(?:^|;\s*)(?:sb-[^=]+-auth-token(?:\.0)?|dalilak_signed_in)=/.test(document.cookie);
+/** كوكي الجلسة (Supabase: sb-…-auth-token، والوضع المحلي: dalilak_signed_in)، أو null للزائر فلا يُرسل أي طلب */
+function sessionCookieKey(): string | null {
+  const m = document.cookie.match(/(?:^|;\s*)((?:sb-[^=]+-auth-token(?:\.0)?|dalilak_signed_in)=[^;]*)/);
+  return m ? m[1] : null;
 }
 
-function fetchSessionUser(): Promise<SessionUser | null> {
-  pending ??= fetch("/api/me", { cache: "no-store", credentials: "same-origin" })
-    .then((r) => (r.ok ? (r.json() as Promise<SessionUser | null>) : null))
-    .catch(() => null);
-  return pending;
+function fetchSessionUser(key: string): Promise<SessionUser | null> {
+  if (cached?.key !== key) {
+    const promise = fetch("/api/me", { cache: "no-store", credentials: "same-origin" })
+      .then((r) => (r.ok ? (r.json() as Promise<SessionUser | null>) : null))
+      .catch(() => null);
+    cached = { key, promise };
+  }
+  return cached.promise;
 }
 
 /** المستخدم الحالي في المكونات العامة المخزّنة مسبقاً؛ null للزائر أو حتى يصل الرد */
 export function useSessionUser(): SessionUser | null {
   const [user, setUser] = useState<SessionUser | null>(null);
   useEffect(() => {
-    if (!hasSessionCookie()) return;
+    const key = sessionCookieKey();
+    if (!key) return;
     let alive = true;
-    fetchSessionUser().then((u) => {
+    fetchSessionUser(key).then((u) => {
       if (alive) setUser(u);
     });
     return () => {

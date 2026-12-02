@@ -135,6 +135,9 @@ const en: Dictionary = {
     showAll: "Show all",
     forFacilities: "Do you run a healthcare facility?",
     forFacilitiesBody: "Sign in to manage your facility, or add it to the map for free.",
+    signedInTitle: "Welcome, {name}",
+    signedInBody: "Your facility details and requests are in your dashboard.",
+    signedInAdminBody: "Licenses, requests and reports are in the admin panel.",
   },
 
   location: {

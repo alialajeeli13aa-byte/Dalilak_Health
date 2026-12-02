@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Building2, LocateFixed, Loader2, Minus, Plus, Search } from "lucide-react";
+import { Building2, LayoutDashboard, LocateFixed, Loader2, Minus, Plus, Search } from "lucide-react";
 import type { Map as LeafletMap } from "leaflet";
 import type { City, FacilitySummary } from "@/types/domain";
 import { Link } from "@/i18n/link";
@@ -11,6 +11,7 @@ import { fmt } from "@/i18n/config";
 import { pickName, plural } from "@/i18n";
 import { ACTIVE_FACILITY_TYPES, type FacilityType } from "@/lib/strings";
 import { cn } from "@/lib/utils";
+import { useSessionUser } from "@/lib/session-client";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/layout/illustration";
 import { Input } from "@/components/ui/input";
@@ -64,6 +65,8 @@ type LoadState = "loading" | "ready" | "error";
 
 export function MapExplorer({ cities }: { cities: City[] }) {
   const { t, locale, href } = useI18n();
+  // الخريطة مخزّنة مسبقاً: صاحب الجلسة يُعرف من المتصفح، فتتحول بطاقة المنشآت إلى «أهلاً» ورابط لوحته
+  const sessionUser = useSessionUser();
   const search = useSyncExternalStore(noopSubscribe, readSearch, emptySearch);
   const params = useMemo(() => new URLSearchParams(search), [search]);
   const radiusLabel = (km: number) => (km >= 1500 ? t.map.allLibya : fmt(t.map.km, { n: km }));
@@ -311,27 +314,40 @@ export function MapExplorer({ cities }: { cities: City[] }) {
             <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15">
               <Building2 aria-hidden className="size-5" />
             </span>
-            <div className="flex flex-col gap-0.5">
-              <p className="font-bold">{t.map.forFacilities}</p>
-              <p className="text-sm text-white/80">{t.map.forFacilitiesBody}</p>
+            <div className="flex min-w-0 flex-col gap-0.5">
+              <p className="truncate font-bold">{sessionUser ? fmt(t.map.signedInTitle, { name: sessionUser.name }) : t.map.forFacilities}</p>
+              <p className="text-sm text-white/80">
+                {sessionUser ? (sessionUser.admin ? t.map.signedInAdminBody : t.map.signedInBody) : t.map.forFacilitiesBody}
+              </p>
             </div>
           </div>
-          <div className="relative grid grid-cols-2 gap-2">
+          {sessionUser ? (
             <Link
               prefetch={false}
-              href="/login"
-              className="inline-flex h-10 items-center justify-center rounded-lg bg-white text-sm font-bold text-board transition-colors hover:bg-white/90"
+              href={sessionUser.admin ? "/admin" : "/dashboard"}
+              className="relative inline-flex h-10 animate-in items-center justify-center gap-2 rounded-lg bg-white text-sm font-bold text-board transition-colors duration-200 fade-in-0 hover:bg-white/90"
             >
-              {t.nav.facilityLogin}
+              <LayoutDashboard aria-hidden className="size-4" />
+              {t.nav.dashboard}
             </Link>
-            <Link
-              prefetch={false}
-              href="/register"
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-white/50 text-sm font-semibold text-white transition-colors hover:bg-white/15"
-            >
-              {t.nav.register}
-            </Link>
-          </div>
+          ) : (
+            <div className="relative grid grid-cols-2 gap-2">
+              <Link
+                prefetch={false}
+                href="/login"
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-white text-sm font-bold text-board transition-colors hover:bg-white/90"
+              >
+                {t.nav.facilityLogin}
+              </Link>
+              <Link
+                prefetch={false}
+                href="/register"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-white/50 text-sm font-semibold text-white transition-colors hover:bg-white/15"
+              >
+                {t.nav.register}
+              </Link>
+            </div>
+          )}
         </div>
         {/* أدوات الخريطة في الجهة المقابلة للوحة: التكبير والتصغير ثم «موقعي» */}
         <div className="absolute inset-e-3 bottom-[calc(var(--sheet-peek)+14px)] z-500 flex flex-col items-end gap-2 md:inset-e-5 md:bottom-6">

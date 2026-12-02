@@ -135,6 +135,9 @@ const ar = {
     showAll: "عرض الكل",
     forFacilities: "هل تدير منشأة صحية؟",
     forFacilitiesBody: "ادخل لإدارة بيانات منشأتك، أو أضفها إلى الخريطة مجاناً.",
+    signedInTitle: "أهلاً، {name}",
+    signedInBody: "بيانات منشأتك وطلباتك في لوحة التحكم.",
+    signedInAdminBody: "التراخيص والطلبات والبلاغات في لوحة الإدارة.",
   },
 
   location: {

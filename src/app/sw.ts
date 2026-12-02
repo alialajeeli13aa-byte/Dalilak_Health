@@ -24,7 +24,7 @@ const serwist = new Serwist({
       handler: new NetworkOnly(),
     },
     {
-      matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname === "/api/events",
+      matcher: ({ url, sameOrigin }) => sameOrigin && (url.pathname === "/api/events" || url.pathname === "/api/me"),
       handler: new NetworkOnly(),
     },
     ...defaultCache,
