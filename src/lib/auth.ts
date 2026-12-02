@@ -13,6 +13,7 @@ import { getStore, hashPassword, newId, newToken, persistStore, USE_SUPABASE, ve
 
 const SESSION_COOKIE = "dalilak_session";
 export const FACILITY_COOKIE = "dalilak_facility";
+const SIGNED_IN_HINT = "dalilak_signed_in";
 const SESSION_DAYS = 30;
 
 /**
@@ -43,6 +44,8 @@ export async function createSession(userId: string): Promise<void> {
     path: "/",
     expires: new Date(expiresAt),
   });
+  // إشارة للمتصفح فقط (دون أي معلومة): الصفحات العامة تعرف أن هناك جلسة فتسأل /api/me عن الاسم
+  (await cookies()).set(SIGNED_IN_HINT, "1", { sameSite: "lax", path: "/", expires: new Date(expiresAt) });
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<Profile | null> {
@@ -77,6 +80,7 @@ export async function signOut(): Promise<void> {
   }
   jar.delete(SESSION_COOKIE);
   jar.delete(FACILITY_COOKIE);
+  jar.delete(SIGNED_IN_HINT);
 }
 
 export async function getCurrentUser(): Promise<Profile | null> {

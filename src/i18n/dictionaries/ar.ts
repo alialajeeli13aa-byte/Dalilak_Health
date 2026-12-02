@@ -59,6 +59,7 @@ const ar = {
     breadcrumb: "مسار التنقل",
     facilityLogin: "دخول المنشآت",
     signInShort: "دخول",
+    signedInAs: "لوحة التحكم — {name}",
   },
 
   footer: {

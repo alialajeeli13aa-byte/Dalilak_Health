@@ -59,6 +59,7 @@ const en: Dictionary = {
     breadcrumb: "Breadcrumb",
     facilityLogin: "Facility sign in",
     signInShort: "Sign in",
+    signedInAs: "Dashboard — {name}",
   },
 
   footer: {
