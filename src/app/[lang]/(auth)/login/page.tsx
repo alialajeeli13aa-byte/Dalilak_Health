@@ -23,9 +23,8 @@ export default async function LoginPage() {
   const role = "flex gap-3 rounded-card bg-[var(--board-raised)] p-3 text-start";
   return (
     <div className="on-board relative isolate flex min-h-dvh flex-1 flex-col overflow-hidden bg-board text-board-ink">
-      {/* دائرتان مصمتتان بلون أفتح قليلاً من اللوح، دون شفافية زجاجية */}
-      <span aria-hidden className="pointer-events-none absolute -end-40 -top-40 -z-10 size-[30rem] rounded-full bg-[var(--board-raised)]" />
-      <span aria-hidden className="pointer-events-none absolute -start-32 -bottom-48 -z-10 size-[26rem] rounded-full bg-[var(--board-raised)]" />
+      {/* نقش دبابيس الشعار (globals.css: .pin-pattern) */}
+      <span aria-hidden className="pin-pattern pointer-events-none absolute inset-0 -z-10" />
 
       <header className="flex items-center gap-1 px-3 py-3 sm:px-6">
         <Link
