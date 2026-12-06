@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ChevronLeft, Moon, Phone } from "lucide-react";
-import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { alternatesFor, getDictionary, localeFrom, pickName } from "@/i18n";
 import { FacilityCard } from "@/components/facility/facility-card";
+import { IconCard } from "@/components/layout/icon-card";
 import { PublicShell } from "@/components/layout/public-shell";
 import { getCities, getFacilitiesInCity } from "@/lib/data/public";
 import { EMERGENCY_NUMBERS, EMERGENCY_NUMBERS_VERIFIED } from "@/lib/emergency";
@@ -44,7 +44,7 @@ export default async function EmergencyPage() {
                 href={`tel:${n.number}`}
                 className="flex min-h-24 items-center gap-4 rounded-card bg-emergency p-5 text-emergency-ink transition-opacity hover:opacity-90"
               >
-                <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-white/15">
+                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-emergency-ink/15">
                   <Phone aria-hidden className="size-6" />
                 </span>
                 <span className="flex flex-col">
@@ -60,16 +60,13 @@ export default async function EmergencyPage() {
           ))}
         </ul>
 
-        <Link
+        <IconCard
           href="/on-duty"
-          className="flex items-center justify-between gap-3 rounded-card border border-line bg-surface shadow-card p-4 font-semibold transition-colors hover:border-primary hover:bg-primary-soft"
-        >
-          <span className="flex items-center gap-3">
-            <Moon aria-hidden className="size-5 text-primary" />
-            {P.onDutyLink}
-          </span>
-          <ChevronLeft aria-hidden className="size-5 text-primary ltr:rotate-180" />
-        </Link>
+          className="items-center"
+          icon={<Moon />}
+          title={P.onDutyLink}
+          trailing={<ChevronLeft aria-hidden className="size-5 text-primary ltr:rotate-180" />}
+        />
 
         <section className="flex flex-col gap-6" aria-labelledby="ambulances">
           <h2 id="ambulances" className="text-xl font-semibold">

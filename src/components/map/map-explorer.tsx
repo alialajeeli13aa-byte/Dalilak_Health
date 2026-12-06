@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useSessionUser } from "@/lib/session-client";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/layout/illustration";
+import { IconCard } from "@/components/layout/icon-card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -310,17 +311,14 @@ export function MapExplorer({ cities }: { cities: City[] }) {
         </MapBoundary>
         {/* مدخل المنشآت (الشاشات الكبيرة): بطاقة عائمة في الجهة المقابلة للوحة */}
         <div className="hero-surface absolute inset-e-5 top-4 z-500 hidden w-82.5 flex-col gap-3 overflow-hidden rounded-card p-4 shadow-float md:flex">
-          <div className="relative flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-white/15">
-              <Building2 aria-hidden className="size-5" />
-            </span>
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <p className="truncate font-bold">{sessionUser ? fmt(t.map.signedInTitle, { name: sessionUser.name }) : t.map.forFacilities}</p>
-              <p className="text-sm text-white/80">
-                {sessionUser ? (sessionUser.admin ? t.map.signedInAdminBody : t.map.signedInBody) : t.map.forFacilitiesBody}
-              </p>
-            </div>
-          </div>
+          <IconCard
+            tone="board"
+            boxed={false}
+            className="relative"
+            icon={<Building2 />}
+            title={<span className="block truncate">{sessionUser ? fmt(t.map.signedInTitle, { name: sessionUser.name }) : t.map.forFacilities}</span>}
+            description={sessionUser ? (sessionUser.admin ? t.map.signedInAdminBody : t.map.signedInBody) : t.map.forFacilitiesBody}
+          />
           {sessionUser ? (
             <Link
               prefetch={false}

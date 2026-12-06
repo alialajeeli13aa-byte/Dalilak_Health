@@ -9,6 +9,7 @@ import { useI18n } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@/lib/forms";
 import { useActionSubmit } from "@/lib/use-action-form";
@@ -86,13 +87,13 @@ function PasswordForm() {
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-3">
       <h3 className="font-semibold">{A.passwordTitle}</h3>
       <Field id="pw-current" label={A.current} error={e.current?.message}>
-        <Input {...fieldA11y("pw-current", e.current?.message)} type="password" dir="ltr" autoComplete="current-password" {...form.register("current")} />
+        <PasswordInput {...fieldA11y("pw-current", e.current?.message)} autoComplete="current-password" {...form.register("current")} />
       </Field>
       <Field id="pw-next" label={A.newPassword} hint={t.auth.passwordHint} error={e.next?.message}>
-        <Input {...fieldA11y("pw-next", e.next?.message, "hint")} type="password" dir="ltr" autoComplete="new-password" {...form.register("next")} />
+        <PasswordInput {...fieldA11y("pw-next", e.next?.message, "hint")} autoComplete="new-password" {...form.register("next")} />
       </Field>
       <Field id="pw-confirm" label={A.confirm} error={e.confirm?.message}>
-        <Input {...fieldA11y("pw-confirm", e.confirm?.message)} type="password" dir="ltr" autoComplete="new-password" {...form.register("confirm")} />
+        <PasswordInput {...fieldA11y("pw-confirm", e.confirm?.message)} autoComplete="new-password" {...form.register("confirm")} />
       </Field>
       <FormMessage status={status} />
       <Button type="submit" disabled={pending} className="self-start">

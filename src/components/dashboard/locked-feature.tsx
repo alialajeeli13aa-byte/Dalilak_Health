@@ -9,7 +9,7 @@ export async function LockedFeature({ feature, planName }: { feature: string; pl
   const { t } = await getI18n();
   return (
     <div className="flex flex-col items-start gap-3 rounded-card border border-line bg-surface shadow-card p-6">
-      <span className="flex size-11 items-center justify-center rounded-lg bg-muted text-ink-muted">
+      <span className="flex size-11 items-center justify-center rounded-full bg-muted text-ink-muted">
         <Lock aria-hidden className="size-5" />
       </span>
       <h2 className="text-lg font-semibold">{fmt(t.dashboard.locked.title, { feature })}</h2>

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useI18n } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Field, fieldA11y, FormMessage } from "@/components/dashboard/form-parts";
 import { zodResolver } from "@/lib/forms";
 import { useActionSubmit } from "@/lib/use-action-form";
@@ -25,17 +26,16 @@ export function LoginForm() {
   const e = form.formState.errors;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={onSubmit} noValidate aria-busy={pending} className="flex flex-col gap-4">
       <Field id="email" label={t.auth.email} error={e.email?.message}>
         <Input {...fieldA11y("email", e.email?.message)} className={pill} type="email" autoComplete="email" dir="ltr" {...form.register("email")} />
       </Field>
       <Field id="password" label={t.auth.password} hint={t.auth.forgotPassword} error={e.password?.message}>
-        <Input
+        <PasswordInput
           {...fieldA11y("password", e.password?.message, "hint")}
-          className={pill}
-          type="password"
+          className={`${pill} pe-14`}
+          toggleClassName="end-1 text-board/60 hover:text-board"
           autoComplete="current-password"
-          dir="ltr"
           {...form.register("password")}
         />
       </Field>

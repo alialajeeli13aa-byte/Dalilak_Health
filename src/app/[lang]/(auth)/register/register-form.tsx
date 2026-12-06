@@ -5,6 +5,7 @@ import type { z } from "zod";
 import { useI18n } from "@/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Field, fieldA11y, FormMessage } from "@/components/dashboard/form-parts";
 import { DocumentField } from "@/components/dashboard/document-field";
@@ -176,11 +177,9 @@ export function RegisterForm({ cities }: { cities: { id: string; name: string; l
           <Input {...fieldA11y("email", e.email?.message)} type="email" autoComplete="email" dir="ltr" {...form.register("email")} />
         </Field>
         <Field id="password" label={A.password} hint={A.passwordHint} error={e.password?.message}>
-          <Input
+          <PasswordInput
             {...fieldA11y("password", e.password?.message, "hint")}
-            type="password"
             autoComplete="new-password"
-            dir="ltr"
             {...form.register("password")}
           />
         </Field>

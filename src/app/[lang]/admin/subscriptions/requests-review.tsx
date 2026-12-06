@@ -6,6 +6,7 @@ import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { plural } from "@/i18n";
 import { Button } from "@/components/ui/button";
+import { IconCard } from "@/components/layout/icon-card";
 import { DocumentViewer } from "@/components/dashboard/document-viewer";
 import { ReviewDialog } from "@/components/dashboard/review-dialog";
 import { formatDate } from "@/lib/arabic";
@@ -29,16 +30,16 @@ export function RequestsReview({ rows }: { rows: PendingRequestRow[] }) {
         });
         return (
           <li key={r.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center">
-            <div className="flex min-w-0 flex-1 items-start gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-closing/15 text-closing-text">
-                <Receipt aria-hidden className="size-5" />
-              </span>
-              <div className="flex min-w-0 flex-col">
-                <span className="font-semibold">{r.facilityName}</span>
-                <span className="text-sm">{line}</span>
-                <span className="text-xs text-ink-muted">{fmt(R.sentOn, { date: formatDate(r.createdAt, undefined, locale) })}</span>
-              </div>
-            </div>
+            <IconCard
+              boxed={false}
+              className="min-w-0 flex-1"
+              iconTone="closing"
+              icon={<Receipt />}
+              title={r.facilityName}
+              description={line}
+            >
+              <span className="text-xs text-ink-muted">{fmt(R.sentOn, { date: formatDate(r.createdAt, undefined, locale) })}</span>
+            </IconCard>
             <ReviewDialog
               trigger={<Button size="sm">{R.reviewButton}</Button>}
               title={fmt(R.reviewTitle, { plan: r.planName, name: r.facilityName })}

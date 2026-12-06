@@ -3,6 +3,7 @@ import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { fmt, pickName, plural } from "@/i18n";
 import { Panel } from "@/components/dashboard/form-parts";
+import { IconCard } from "@/components/layout/icon-card";
 import { getDashboardContext } from "@/lib/dashboard";
 import { facilityRequests, LICENSE_WARNING_DAYS, licenseStatus } from "@/lib/data/queries";
 import { getStore } from "@/lib/data/store";
@@ -171,37 +172,18 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
       <Panel title={t.planFeatures.title}>
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => {
-            const label = t.planFeatures.items[f.key];
-            const inner = (
-              <>
-                <span
-                  className={`grid size-9 shrink-0 place-items-center rounded-lg ${f.on ? "bg-open/15 text-open-text" : "bg-muted text-ink-muted"}`}
-                >
-                  {f.on ? <CheckCircle2 aria-hidden className="size-5" /> : <Lock aria-hidden className="size-4" />}
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                  <span className="font-semibold">{label}</span>
-                  <span className={`text-xs ${f.on ? "text-open-text" : "text-ink-muted"}`}>
-                    {f.on ? t.planFeatures.unlocked : t.planFeatures.locked}
-                  </span>
-                </span>
-                {(f.href || !f.on) && <ChevronLeft aria-hidden className="size-4 text-ink-muted ltr:rotate-180" />}
-              </>
-            );
-            const cls = "flex min-h-14 items-center gap-3 rounded-xl border border-line p-3 transition-colors hover:border-primary/40";
+            const href = (f.on ? f.href : "/dashboard/subscription") ?? undefined;
             return (
               <li key={f.key}>
-                {f.on && f.href ? (
-                  <Link href={f.href} className={cls}>
-                    {inner}
-                  </Link>
-                ) : !f.on ? (
-                  <Link href="/dashboard/subscription" className={`${cls} bg-surface-2`}>
-                    {inner}
-                  </Link>
-                ) : (
-                  <div className={cls}>{inner}</div>
-                )}
+                <IconCard
+                  href={href}
+                  className={cn("h-full", !f.on && "bg-surface-2")}
+                  iconTone={f.on ? "open" : "muted"}
+                  icon={f.on ? <CheckCircle2 /> : <Lock />}
+                  title={t.planFeatures.items[f.key]}
+                  description={f.on ? t.planFeatures.unlocked : t.planFeatures.locked}
+                  trailing={href && <ChevronLeft aria-hidden className="size-4 text-ink-muted ltr:rotate-180" />}
+                />
               </li>
             );
           })}

@@ -227,7 +227,7 @@ function Kpi({ icon, label, value, hint }: { icon: ReactNode; label: string; val
   return (
     <div className="flex flex-col gap-1.5 rounded-card border border-line bg-surface p-4 shadow-card sm:p-5">
       <span className="flex items-center gap-2 text-sm font-medium text-ink-muted">
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary [&_svg]:size-4">{icon}</span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-surface [&_svg]:size-4">{icon}</span>
         {label}
       </span>
       <span className="text-[1.75rem] leading-tight font-bold tabular-nums">
