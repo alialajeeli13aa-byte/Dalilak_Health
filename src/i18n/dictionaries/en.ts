@@ -348,6 +348,14 @@ const en: Dictionary = {
     registerTitle: "List your facility",
     registerIntro:
       "Listing is free. After you sign up we review the details and the license, then publish the facility on the map. You can add opening hours and services from the dashboard.",
+    registerSteps: {
+      label: "Registration steps",
+      names: ["Facility", "License", "Account"],
+      stepOf: "Step {n} of {total}",
+      next: "Next",
+      back: "Back",
+      done: "completed",
+    },
     facilitySection: "Facility details",
     facilityName: "Facility name",
     facilityType: "Facility type",
