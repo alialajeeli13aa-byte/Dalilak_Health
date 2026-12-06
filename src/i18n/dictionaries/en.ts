@@ -321,6 +321,9 @@ const en: Dictionary = {
       wrong_location: "The map location is wrong",
       wrong_info: "Something else is wrong",
     },
+    reporters: { zero: "", one: "Reported by 1 visitor", two: "Reported by 2 visitors", few: "Reported by {n} visitors", many: "Reported by {n} visitors" },
+    lastReport: "last report {ago}",
+    highVolume: "Many reports",
   },
 
   time: {
@@ -348,6 +351,40 @@ const en: Dictionary = {
     registerTitle: "List your facility",
     registerIntro:
       "Listing is free. After you sign up we review the details and the license, then publish the facility on the map. You can add opening hours and services from the dashboard.",
+    forgot: {
+      title: "Forgot password",
+      link: "Forgot your password?",
+      steps: ["Email", "Code", "Password"],
+      email: {
+        title: "Reset your password",
+        body: "Enter your account email and we'll send you a 6-digit code.",
+        send: "Send code",
+      },
+      code: {
+        title: "Enter the verification code",
+        body: "We sent a 6-digit code to {email}.",
+        label: "Verification code",
+        digit: "Digit {n} of 6",
+        verify: "Verify",
+        resend: "Resend code",
+        resendIn: "Resend in {s}s",
+        changeEmail: "Change email",
+        spamHint: "Didn't get it? Check your spam folder.",
+      },
+      password: {
+        title: "New password",
+        body: "Choose a password with at least 8 characters.",
+        new: "New password",
+        confirm: "Confirm password",
+        save: "Save password",
+      },
+      done: {
+        title: "Password changed",
+        body: "Sign in now with your new password.",
+        toLogin: "Go to sign in",
+      },
+      backToLogin: "Back to sign in",
+    },
     registerSteps: {
       label: "Registration steps",
       names: ["Facility", "License", "Account"],
@@ -1110,8 +1147,11 @@ const en: Dictionary = {
     network: "Couldn't reach the server. Check your connection and try again.",
     wrongCurrentPassword: "The current password is incorrect.",
     passwordMismatch: "The passwords don't match.",
+    codeIncomplete: "Enter all 6 digits.",
+    wrongCode: "That code is incorrect. Check it and try again.",
     samePassword: "Choose a password different from the current one.",
     tooManyAttempts: "Too many failed sign-in attempts. Wait 15 minutes and try again.",
+    tooManyReports: "You've sent too many reports. Try again later.",
     ownerNotFound: "This facility has no registered manager.",
     licenseRequired: "The facility can't be activated before its license is approved.",
     licenseNotFound: "License not found.",

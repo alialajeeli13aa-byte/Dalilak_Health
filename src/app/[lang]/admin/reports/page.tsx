@@ -16,11 +16,22 @@ export default async function AdminReportsPage() {
   const s = getStore();
   const rows: AdminReportRow[] = s.reports
     .filter((r) => r.status === "open")
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .sort((a, b) => b.count - a.count || b.lastReportedAt.localeCompare(a.lastReportedAt))
     .flatMap((r) => {
       const f = s.facilities.find((x) => x.id === r.facilityId);
       if (!f) return [];
-      return [{ id: r.id, kind: r.kind, note: r.note, createdAt: r.createdAt, facilityId: f.id, facilityName: pickName(locale, f.name, f.nameEn), facilitySlug: f.slug }];
+      return [
+        {
+          id: r.id,
+          kind: r.kind,
+          count: r.count,
+          notes: r.notes,
+          lastReportedAt: r.lastReportedAt,
+          facilityId: f.id,
+          facilityName: pickName(locale, f.name, f.nameEn),
+          facilitySlug: f.slug,
+        },
+      ];
     });
   const resolvedCount = s.reports.filter((r) => r.status === "resolved").length;
 

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ArrowLeft, Building2, Map as MapIcon, ShieldCheck } from "lucide-react";
+import { Building2, Map as MapIcon, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/link";
 import { getI18n } from "@/i18n/server";
 import { getDictionary, localeFrom } from "@/i18n";
 import { LanguageSwitch } from "@/components/layout/language-switch";
+import { Globe } from "@/components/layout/globe";
 import { IconCard } from "@/components/layout/icon-card";
 import { Logo } from "@/components/layout/logo";
 import { ThemeToggle } from "@/components/layout/theme";
@@ -27,12 +28,13 @@ export default async function LoginPage() {
       <span aria-hidden className="pin-pattern pointer-events-none absolute inset-0 -z-10" />
 
       <header className="flex items-center gap-1 px-3 py-3 sm:px-6">
+        {/* الخريطة: كرة أرضية تدور وتحتها الكلمة (components/layout/globe.tsx) */}
         <Link
           href="/"
-          className="inline-flex h-11 items-center gap-2 rounded-full ps-3 pe-4 font-semibold text-board-ink/85 transition-colors hover:bg-board-ink/10 hover:text-board-ink"
+          className="group flex min-h-11 min-w-14 flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-board-ink/85 transition-colors hover:bg-board-ink/10 hover:text-board-ink"
         >
-          <ArrowLeft aria-hidden className="size-5 rtl:rotate-180" />
-          {t.nav.map}
+          <Globe className="size-8" />
+          <span className="text-xs leading-none font-semibold">{t.nav.map}</span>
         </Link>
         <div className="ms-auto flex items-center gap-1">
           <LanguageSwitch className="text-board-ink/80 hover:bg-board-ink/10 hover:text-board-ink" />

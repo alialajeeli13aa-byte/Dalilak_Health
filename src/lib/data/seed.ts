@@ -984,9 +984,19 @@ function buildDuties(facilities: Facility[], today: string): PharmacyDuty[] {
 function buildReports(now: Date): FacilityReport[] {
   const ago = (h: number) => new Date(now.getTime() - h * 3_600_000).toISOString();
   return [
-    { id: "rep-1", facilityId: "fac-al-noor-hospital", kind: "phone_unreachable", note: "الرقم الأرضي لا يرد منذ يومين.", status: "open", createdAt: ago(20), resolvedAt: null },
-    { id: "rep-2", facilityId: "fac-al-yasmin-pharmacy", kind: "wrong_hours", note: "تُغلق في العاشرة مساءً وليس في الحادية عشرة.", status: "open", createdAt: ago(50), resolvedAt: null },
-    { id: "rep-3", facilityId: "fac-janzour-lab", kind: "closed_permanently", note: null, status: "open", createdAt: ago(5), resolvedAt: null },
+    {
+      id: "rep-1",
+      facilityId: "fac-al-noor-hospital",
+      kind: "phone_unreachable",
+      count: 4,
+      notes: ["الرقم الأرضي لا يرد منذ يومين.", "اتصلت ثلاث مرات صباحاً دون رد."],
+      status: "open",
+      createdAt: ago(48),
+      lastReportedAt: ago(20),
+      resolvedAt: null,
+    },
+    { id: "rep-2", facilityId: "fac-al-yasmin-pharmacy", kind: "wrong_hours", count: 1, notes: ["تُغلق في العاشرة مساءً وليس في الحادية عشرة."], status: "open", createdAt: ago(50), lastReportedAt: ago(50), resolvedAt: null },
+    { id: "rep-3", facilityId: "fac-janzour-lab", kind: "closed_permanently", count: 2, notes: [], status: "open", createdAt: ago(30), lastReportedAt: ago(5), resolvedAt: null },
   ];
 }
 

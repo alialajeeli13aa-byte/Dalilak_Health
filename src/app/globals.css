@@ -495,3 +495,19 @@
     transform: translateY(-14px);
   }
 }
+
+/* الكرة الأرضية في زر «الخريطة» (شاشة الدخول): القارات تمر من الغرب إلى الشرق باستمرار.
+   استثناء من «لا حركة تلقائية» بطلب صاحب المشروع؛ تتوقف مع prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .globe-spin {
+    animation: globe-spin 14s linear infinite;
+  }
+}
+@keyframes globe-spin {
+  from {
+    transform: translateX(-80px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}

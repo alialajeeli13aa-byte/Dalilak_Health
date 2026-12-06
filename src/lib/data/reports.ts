@@ -113,7 +113,9 @@ export function platformReport(now: Date, days: ReportPeriod) {
     .map((x) => ({ facility: x.f, plan: s.plans.find((p) => p.id === x.sub?.planId), endsAt: x.sub?.endsAt ?? "" }))
     .sort((a, b) => a.endsAt.localeCompare(b.endsAt));
 
-  const reportsInPeriod = s.reports.filter((r) => Date.parse(r.createdAt) >= since);
+  // البلاغات مدموجة بعدّاد: نجمع العدّاد لما وصل في الفترة (تقريب: آخر بلاغ داخل الفترة)
+  const reportsInPeriod = s.reports.filter((r) => Date.parse(r.lastReportedAt) >= since);
+  const sumCount = (list: typeof reportsInPeriod) => list.reduce((n, r) => n + r.count, 0);
 
   return {
     days,
@@ -155,8 +157,8 @@ export function platformReport(now: Date, days: ReportPeriod) {
     },
     reports: {
       open: s.reports.filter((r) => r.status === "open").length,
-      inPeriod: reportsInPeriod.length,
-      byKind: REPORT_KINDS.map((key: ReportKind) => ({ key, count: reportsInPeriod.filter((r) => r.kind === key).length })),
+      inPeriod: sumCount(reportsInPeriod),
+      byKind: REPORT_KINDS.map((key: ReportKind) => ({ key, count: sumCount(reportsInPeriod.filter((r) => r.kind === key)) })),
     },
   };
 }

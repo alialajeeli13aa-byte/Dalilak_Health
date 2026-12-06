@@ -112,6 +112,21 @@ export const passwordChangeSchema = z
     if (v.current && v.next === v.current) ctx.addIssue({ code: "custom", path: ["next"], message: "samePassword" });
   });
 
+/* ===== «نسيت كلمة المرور» (واجهة فقط حالياً، دون إرسال) ===== */
+
+export const forgotEmailSchema = z.object({ email: emailField });
+
+export const otpSchema = z.object({ code: z.string().regex(/^\d{6}$/, "codeIncomplete") });
+
+export const resetPasswordSchema = z
+  .object({
+    password: z.string().min(8, "password8").max(128, maxLen(128)),
+    confirm: z.string(),
+  })
+  .superRefine((v, ctx) => {
+    if (v.password && v.confirm !== v.password) ctx.addIssue({ code: "custom", path: ["confirm"], message: "passwordMismatch" });
+  });
+
 export const registerSchema = z.object({
   fullName: required().max(100, maxLen(100)),
   email: emailField,
@@ -306,6 +321,9 @@ export type DutiesInput = z.input<typeof dutiesSchema>;
 export type LicenseInput = z.input<typeof licenseSchema>;
 export type AccountInput = z.input<typeof accountSchema>;
 export type PasswordChangeInput = z.input<typeof passwordChangeSchema>;
+export type ForgotEmailInput = z.input<typeof forgotEmailSchema>;
+export type OtpInput = z.input<typeof otpSchema>;
+export type ResetPasswordInput = z.input<typeof resetPasswordSchema>;
 export type ReviewInput = z.input<typeof reviewSchema>;
 export type SubscriptionRequestInput = z.input<typeof subscriptionRequestSchema>;
 export type PaymentSettingsInput = z.input<typeof paymentSettingsSchema>;

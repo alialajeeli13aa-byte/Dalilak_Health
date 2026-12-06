@@ -461,19 +461,25 @@ export function deleteDuty(actor: Profile, dutyId: string): ActionResult<{ facil
 
 /* ===== البلاغات و"آخر تحديث" ===== */
 
-const REPORT_WINDOW_MS = 10 * 60_000;
-const MAX_OPEN_REPORTS_PER_FACILITY = 50;
+export const REPORT_MAX_NOTES = 5;
 
-/** بلاغ من زائر. بدون أي بيانات شخصية؛ البلاغ المكرر خلال 10 دقايق ينحسب مرة وحدة */
-export function createReport(facilityId: string, kind: ReportKind, note: string | null): ActionResult {
+/**
+ * بلاغ من زائر، بدون أي بيانات شخصية. بلاغ مفتوح واحد لكل (منشأة، نوع):
+ * البلاغ المشابه يزيد العدّاد ويضيف ملاحظته (آخر 5 مختلفة). الحد لكل زائر في `reportProblemAction`.
+ */
+export function createReport(facilityId: string, kind: ReportKind, note: string | null, now = new Date()): ActionResult {
   const s = getStore();
   const f = s.facilities.find((x) => x.id === facilityId && x.status === "active");
   if (!f) return fail("facilityNotFound");
-  const now = Date.now();
-  const open = s.reports.filter((r) => r.facilityId === facilityId && r.status === "open");
-  const duplicate = open.some((r) => r.kind === kind && (r.note ?? "") === (note ?? "") && now - Date.parse(r.createdAt) < REPORT_WINDOW_MS);
-  if (duplicate || open.length >= MAX_OPEN_REPORTS_PER_FACILITY) return ok;
-  s.reports.push({ id: newId(), facilityId, kind, note, status: "open", createdAt: new Date(now).toISOString(), resolvedAt: null });
+  const at = now.toISOString();
+  const open = s.reports.find((r) => r.facilityId === facilityId && r.kind === kind && r.status === "open");
+  if (open) {
+    open.count += 1;
+    open.lastReportedAt = at;
+    if (note) open.notes = [note, ...open.notes.filter((n) => n !== note)].slice(0, REPORT_MAX_NOTES);
+  } else {
+    s.reports.push({ id: newId(), facilityId, kind, count: 1, notes: note ? [note] : [], status: "open", createdAt: at, lastReportedAt: at, resolvedAt: null });
+  }
   return saved();
 }
 

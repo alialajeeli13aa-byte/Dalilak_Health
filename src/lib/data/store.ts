@@ -134,7 +134,7 @@ function seedEvents(now: Date): FacilityEvent[] {
 /* ===== الحفظ في ملف ===== */
 
 /** يتغيّر مع أي تغيير في شكل المخزن: النسخة القديمة من الملف تُستبدل بدل أن تكسر التطبيق */
-const STORE_VERSION = 4;
+const STORE_VERSION = 5;
 // DALILAK_DATA_DIR: مجلد بيانات بديل (لتشغيل نسخة اختبار دون لمس بيانات الخادم الأساسي)
 const DATA_DIR = process.env.DALILAK_DATA_DIR || join(process.cwd(), ".data");
 const DATA_FILE = join(DATA_DIR, "store.json");
@@ -158,27 +158,57 @@ function serialize(store: Store): string {
 /**
  * ترقية ملف بيانات قديم بدل مسحه، حتى لا تضيع المنشآت والحسابات التي أُضيفت:
  * 3 → 4: التراخيص وطلبات الاشتراك وبيانات الدفع، وإزالة شارة «موثّق» من ميزات الباقات.
+ * 4 → 5: دمج البلاغات المفتوحة المتشابهة (نفس المنشأة والنوع) بعدّاد وقائمة ملاحظات.
  */
 function migrate(data: Persisted): Persisted | null {
-  if (data.version === STORE_VERSION) return data;
-  if (data.version === 3) {
-    const licenses = buildLicenses(data.facilities, new Date());
-    const licensed = new Set(licenses.filter((l) => l.status === "approved").map((l) => l.facilityId));
-    return {
-      ...data,
-      version: 4,
-      facilities: data.facilities.map((f) => ({ ...f, isVerified: licensed.has(f.id) })),
-      plans: data.plans.map((p) => {
-        const features = { ...p.features } as typeof p.features & { verified_badge?: boolean };
-        delete features.verified_badge;
-        return { ...p, features };
-      }),
-      licenses,
-      subscriptionRequests: [],
-      paymentSettings: emptyPaymentSettings(),
-    };
+  let d = data;
+  if (d.version === 3) d = migrate3to4(d);
+  if (d.version === 4) d = migrate4to5(d);
+  return d.version === STORE_VERSION ? d : null;
+}
+
+type LegacyReport = Omit<FacilityReport, "count" | "notes" | "lastReportedAt"> & { note?: string | null };
+
+function migrate4to5(data: Persisted): Persisted {
+  const legacy = data.reports as unknown as LegacyReport[];
+  const merged: FacilityReport[] = [];
+  const openByKey = new Map<string, FacilityReport>();
+  // الأقدم أولاً حتى يبقى أول بلاغ هو الأصل وتكون الملاحظات الأحدث في المقدمة
+  for (const r of [...legacy].sort((a, b) => a.createdAt.localeCompare(b.createdAt))) {
+    const note = r.note ?? null;
+    const key = `${r.facilityId}|${r.kind}`;
+    const existing = r.status === "open" ? openByKey.get(key) : undefined;
+    if (existing) {
+      existing.count += 1;
+      existing.lastReportedAt = r.createdAt;
+      if (note) existing.notes = [note, ...existing.notes.filter((n) => n !== note)].slice(0, 5);
+      continue;
+    }
+    const { note: _drop, ...rest } = r;
+    void _drop;
+    const next: FacilityReport = { ...rest, count: 1, notes: note ? [note] : [], lastReportedAt: r.createdAt };
+    merged.push(next);
+    if (r.status === "open") openByKey.set(key, next);
   }
-  return null;
+  return { ...data, version: 5, reports: merged };
+}
+
+function migrate3to4(data: Persisted): Persisted {
+  const licenses = buildLicenses(data.facilities, new Date());
+  const licensed = new Set(licenses.filter((l) => l.status === "approved").map((l) => l.facilityId));
+  return {
+    ...data,
+    version: 4,
+    facilities: data.facilities.map((f) => ({ ...f, isVerified: licensed.has(f.id) })),
+    plans: data.plans.map((p) => {
+      const features = { ...p.features } as typeof p.features & { verified_badge?: boolean };
+      delete features.verified_badge;
+      return { ...p, features };
+    }),
+    licenses,
+    subscriptionRequests: [],
+    paymentSettings: emptyPaymentSettings(),
+  };
 }
 
 function loadFromDisk(): { store: Store; migrated: boolean } | null {

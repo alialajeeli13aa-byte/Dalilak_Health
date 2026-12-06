@@ -120,13 +120,18 @@ export type ReportKind = "phone_unreachable" | "closed_permanently" | "wrong_hou
 export type ReportStatus = "open" | "resolved";
 
 /** بلاغ من زائر عن معلومة غلط — بدون أي بيانات شخصية */
+/** بلاغ مفتوح واحد لكل (منشأة، نوع): البلاغات المتشابهة تُدمج فيه بعدّاد */
 export type FacilityReport = {
   id: string;
   facilityId: string;
   kind: ReportKind;
-  note: string | null;
+  /** عدد الزوار الذين أبلغوا (عدد الطلبات المدموجة) */
+  count: number;
+  /** آخر الملاحظات المختلفة، الأحدث أولاً (حتى REPORT_MAX_NOTES) */
+  notes: string[];
   status: ReportStatus;
   createdAt: string;
+  lastReportedAt: string;
   resolvedAt: string | null;
 };
 

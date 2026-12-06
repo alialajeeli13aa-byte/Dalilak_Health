@@ -28,8 +28,8 @@ export default async function DashboardHome(props: PageProps<"/[lang]/dashboard"
   const upcomingDuties = store.duties.filter((d) => d.facilityId === facility.id && Date.parse(d.endsAt) > now.getTime()).length;
   const openReports = store.reports
     .filter((r) => r.facilityId === facility.id && r.status === "open")
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .map((r) => ({ id: r.id, kind: r.kind, note: r.note, createdAt: r.createdAt }));
+    .sort((a, b) => b.count - a.count || b.lastReportedAt.localeCompare(a.lastReportedAt))
+    .map((r) => ({ id: r.id, kind: r.kind, count: r.count, notes: r.notes, lastReportedAt: r.lastReportedAt }));
   const remaining = subscription ? daysUntil(subscription.endsAt, now) : null;
   const date = (iso: string) => formatDate(iso, undefined, locale);
 

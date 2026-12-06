@@ -3,6 +3,7 @@
 import { useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
 import { useI18n } from "@/i18n/client";
+import { Link } from "@/i18n/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -30,15 +31,18 @@ export function LoginForm() {
       <Field id="email" label={t.auth.email} error={e.email?.message}>
         <Input {...fieldA11y("email", e.email?.message)} className={pill} type="email" autoComplete="email" dir="ltr" {...form.register("email")} />
       </Field>
-      <Field id="password" label={t.auth.password} hint={t.auth.forgotPassword} error={e.password?.message}>
+      <Field id="password" label={t.auth.password} error={e.password?.message}>
         <PasswordInput
-          {...fieldA11y("password", e.password?.message, "hint")}
+          {...fieldA11y("password", e.password?.message)}
           className={`${pill} pe-14`}
           toggleClassName="end-1 text-board/60 hover:text-board"
           autoComplete="current-password"
           {...form.register("password")}
         />
       </Field>
+      <Link href="/forgot-password" className="-mt-2 self-end rounded-full px-2 py-1 text-sm font-semibold text-board-ink/85 underline-offset-4 hover:text-board-ink hover:underline">
+        {t.auth.forgot.link}
+      </Link>
       <FormMessage status={status?.ok ? null : status} />
       <Button type="submit" size="lg" disabled={pending} className="mt-2 w-full">
         {pending ? t.auth.signingIn : t.auth.signIn}

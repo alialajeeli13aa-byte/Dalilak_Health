@@ -3,22 +3,19 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Flag } from "lucide-react";
-import type { ReportKind } from "@/types/domain";
 import { useI18n } from "@/i18n/client";
 import { fmt } from "@/i18n/config";
 import { plural, timeAgo } from "@/i18n";
+import { ReportSummary, type ReportView } from "@/components/dashboard/report-summary";
 import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/dashboard/form-parts";
 import { useNow } from "@/lib/use-now";
 import { confirmDataAction, resolveReportAction } from "@/actions/dashboard";
 
-type Report = { id: string; kind: ReportKind; note: string | null; createdAt: string };
-
-/** بلاغات الزوار المفتوحة: تصحّح المنشأة المعلومة ثم تعلّم البلاغ بأنه عولج */
-export function ReportsPanel({ reports }: { reports: Report[] }) {
+/** بلاغات الزوار المفتوحة (مدموجة حسب النوع): تصحّح المنشأة المعلومة ثم تعلّم البلاغ بأنه عولج */
+export function ReportsPanel({ reports }: { reports: ReportView[] }) {
   const { t, locale } = useI18n();
   const router = useRouter();
-  const now = useNow();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const R = t.dashboard.home.reports;
@@ -46,15 +43,7 @@ export function ReportsPanel({ reports }: { reports: Report[] }) {
       <ul className="flex flex-col gap-2">
         {reports.map((r) => (
           <li key={r.id} className="flex flex-col gap-3 rounded-lg bg-surface p-3 sm:flex-row sm:items-center">
-            <div className="flex min-w-0 flex-1 flex-col">
-              <span className="font-semibold">{t.report.kinds[r.kind]}</span>
-              {r.note && (
-                <span dir="auto" className="text-sm text-ink">
-                  «{r.note}»
-                </span>
-              )}
-              {now && <span className="text-xs text-ink-muted">{timeAgo(t, locale, r.createdAt, now)}</span>}
-            </div>
+            <ReportSummary report={r} />
             <Button size="sm" variant="outline" className="h-11 self-start sm:h-9 sm:self-auto" onClick={() => resolve(r.id)} disabled={pending}>
               <CheckCircle2 aria-hidden />
               {R.resolve}
